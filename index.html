@@ -1,0 +1,1784 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="color-scheme" content="dark" />
+<title>ELEVATE - Ultimate Youth Workforce Toolkit</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+tailwind.config = {
+  theme: {
+    extend: {
+      colors: {
+        navy: { 900: '#0A1628', 800: '#0E1F3A', 700: '#132A4E', 600: '#1B3A6B' },
+        royal: { 500: '#1E3A8A', 400: '#2563EB', 300: '#3B82F6' },
+        gold: { 500: '#FFD700', 400: '#FBBF24', 300: '#FDE68A' },
+        money: { 500: '#22C55E', 400: '#4ADE80', 300: '#86EFAC', 600: '#16A34A' },
+        brick: { 500: '#B45309', 400: '#D97706', 300: '#F59E0B' }
+      }
+    }
+  }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/lucide@1.8.0/dist/umd/lucide.min.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Space+Grotesk:wght@700;800&display=swap" rel="stylesheet" />
+<style>
+:root {
+  --navy:#0A1628;--navy-light:#132A4E;--royal:#1E3A8A;--gold:#FFD700;
+  --money:#22C55E;--money-dark:#16A34A;--brick:#D97706;
+  --stripe:rgba(30,58,138,0.3);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',sans-serif;background:var(--navy);color:#E2E8F0;line-height:1.6}
+h1,h2,h3,h4,h5{font-family:'Space Grotesk',sans-serif}
+.gradient-text{background:linear-gradient(135deg,#3B82F6,#FFD700,#22C55E);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.brick-pattern{background-image:linear-gradient(to right,rgba(255,215,0,0.12) 1px,transparent 1px),linear-gradient(to bottom,rgba(255,215,0,0.12) 1px,transparent 1px);background-size:60px 30px}
+.stripe-bg{background:repeating-linear-gradient(0deg,transparent,transparent 4px,var(--stripe) 4px,var(--stripe) 6px)}
+.money-float{position:absolute;font-size:1.5rem;opacity:0.12;animation:floatMoney 8s ease-in-out infinite;pointer-events:none;user-select:none}
+@keyframes floatMoney{0%,100%{transform:translateY(0) rotate(0deg)}50%{transform:translateY(-30px) rotate(15deg)}}
+.card-hover{transition:transform 0.25s,box-shadow 0.25s}
+.card-hover:hover{transform:translateY(-4px);box-shadow:0 12px 40px rgba(34,197,94,0.15)}
+.perspective-1000{perspective:1000px}
+.transform-style-3d{transform-style:preserve-3d}
+.backface-hidden{backface-visibility:hidden}
+.rotate-y-180{transform:rotateY(180deg)}
+.flipped>.flip-inner{transform:rotateY(180deg)}
+.flip-inner{transition:transform 0.6s}
+.accordion-content{max-height:0;overflow:hidden;transition:max-height 0.5s cubic-bezier(0.4,0,0.2,1)}
+.accordion-content.open{max-height:8000px}
+.badge-locked{filter:grayscale(1);opacity:0.35}
+.badge-unlocked{animation:badgePop 0.5s ease}
+@keyframes badgePop{0%{transform:scale(0.5);opacity:0}50%{transform:scale(1.2)}100%{transform:scale(1);opacity:1}}
+@keyframes stackBricks{0%{transform:translateY(40px);opacity:0}100%{transform:translateY(0);opacity:1}}
+.bill-card{background:linear-gradient(135deg,#132A4E 0%,#0E3B2E 50%,#132A4E 100%);border:2px solid rgba(34,197,94,0.3);position:relative;overflow:hidden}
+.bill-card::before{content:'$';position:absolute;right:-10px;top:-10px;font-size:5rem;opacity:0.06;font-weight:900;color:var(--money)}
+.section-divider{height:4px;background:repeating-linear-gradient(90deg,var(--royal) 0px,var(--royal) 30px,transparent 30px,transparent 36px)}
+.nav-scrolled{background:rgba(10,22,40,0.97);backdrop-filter:blur(12px);box-shadow:0 2px 20px rgba(0,0,0,0.4)}
+.loader-overlay{position:fixed;inset:0;z-index:9999;background:var(--navy);display:flex;flex-direction:column;align-items:center;justify-content:center;transition:opacity 0.6s}
+.loader-overlay.fade-out{opacity:0;pointer-events:none}
+.loader-brick{width:50px;height:24px;background:var(--gold);border-radius:3px;margin:2px;display:inline-block}
+.age-toggle-btn{transition:all 0.3s}
+.age-toggle-btn.active-age{background:var(--money);color:#0A1628;font-weight:700;box-shadow:0 0 20px rgba(34,197,94,0.4)}
+.checklist-item.checked .check-box{background:var(--money);border-color:var(--money)}
+.checklist-item.checked .check-icon{opacity:1!important}
+.wage-warning{display:none}
+.wage-warning.show{display:flex}
+.tab-btn-active{background:var(--money)!important;color:#0A1628!important;font-weight:700}
+.builder-input{width:100%;background:#132A4E;border:1px solid rgba(30,58,138,0.5);border-radius:0.75rem;padding:0.5rem 0.75rem;color:#E2E8F0;font-size:0.875rem;outline:none;transition:border-color 0.2s}
+.builder-input:focus{border-color:var(--money);box-shadow:0 0 0 2px rgba(34,197,94,0.15)}
+.builder-input::placeholder{color:#64748b}
+select.builder-input{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' fill='%2394a3b8' viewBox='0 0 16 16'%3E%3Cpath d='M8 11L3 6h10z'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 0.75rem center}
+textarea.builder-input{resize:vertical;min-height:60px}
+.skill-chip{display:inline-flex;align-items:center;gap:4px;padding:4px 10px;border-radius:9999px;font-size:0.75rem;cursor:pointer;transition:all 0.2s;border:1px solid rgba(100,116,139,0.3);color:#94a3b8}
+.skill-chip.selected{background:rgba(34,197,94,0.2);border-color:var(--money);color:var(--money)}
+.preview-resume{background:white;color:#1e293b;border-radius:0.75rem;padding:1.5rem;font-family:'Inter',sans-serif;font-size:11px;line-height:1.5;max-height:80vh;overflow-y:auto}
+.preview-resume h3{font-size:16px;font-weight:800;color:#0f172a;text-align:center;margin-bottom:2px}
+.preview-resume .contact-line{text-align:center;font-size:9px;color:#64748b;margin-bottom:8px}
+.preview-resume .section-title{font-size:9px;font-weight:700;color:#1E3A8A;text-transform:uppercase;letter-spacing:1px;border-bottom:1px solid #e2e8f0;padding-bottom:2px;margin:8px 0 4px}
+.preview-resume p,.preview-resume li{font-size:10px;color:#475569}
+.preview-resume ul{padding-left:14px}
+.diff-badge{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:4px}
+.timer-ring{stroke-dasharray:283;stroke-dashoffset:0;transition:stroke-dashoffset 1s linear}
+/* EXPECT SECTION */
+.expect-card{background:linear-gradient(135deg,#0E1F3A,#132A4E);border:1px solid rgba(30,58,138,0.4);border-radius:1rem;overflow:hidden;transition:all 0.3s}
+.expect-card:hover{border-color:rgba(255,215,0,0.3);box-shadow:0 8px 30px rgba(255,215,0,0.08)}
+.expect-card-header{display:flex;align-items:center;gap:0.75rem;padding:1rem 1.25rem;cursor:pointer;transition:background 0.2s}
+.expect-card-header:hover{background:rgba(255,215,0,0.04)}
+.expect-card-body{max-height:0;overflow:hidden;transition:max-height 0.6s cubic-bezier(0.4,0,0.2,1)}
+.expect-card-body.open{max-height:12000px}
+.expect-card-body-inner{padding:0 1.25rem 1.25rem}
+.vibe-badge{display:inline-flex;align-items:center;gap:4px;padding:3px 10px;border-radius:9999px;font-size:0.7rem;font-weight:700}
+.vibe-chill{background:rgba(34,197,94,0.15);color:#4ADE80;border:1px solid rgba(34,197,94,0.3)}
+.vibe-nerve{background:rgba(251,191,36,0.15);color:#FBBF24;border:1px solid rgba(251,191,36,0.3)}
+.vibe-intense{background:rgba(239,68,68,0.15);color:#F87171;border:1px solid rgba(239,68,68,0.3)}
+.vibe-empower{background:rgba(59,130,246,0.15);color:#60A5FA;border:1px solid rgba(59,130,246,0.3)}
+.step-num{width:24px;height:24px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:0.65rem;font-weight:800;flex-shrink:0}
+.tip-modal-overlay{position:fixed;inset:0;background:rgba(10,22,40,0.85);backdrop-filter:blur(8px);z-index:100;display:flex;align-items:center;justify-content:center;padding:1rem;opacity:0;pointer-events:none;transition:opacity 0.3s}
+.tip-modal-overlay.active{opacity:1;pointer-events:auto}
+.tip-modal{background:#0E1F3A;border:1px solid rgba(255,215,0,0.3);border-radius:1rem;max-width:480px;width:100%;max-height:80vh;overflow-y:auto;padding:1.5rem;transform:scale(0.95);transition:transform 0.3s}
+.tip-modal-overlay.active .tip-modal{transform:scale(1)}
+.expect-chevron{transition:transform 0.4s}
+.expect-card.expanded .expect-chevron{transform:rotate(180deg)}
+.compare-grid{display:grid;grid-template-columns:1fr 1fr;gap:0.5rem}
+@media(max-width:640px){.compare-grid{grid-template-columns:1fr}}
+@media print{nav,.no-print,.loader-overlay,footer,.money-float,#badges-panel-wx34{display:none!important}body{background:white;color:black}.preview-resume{max-height:none;box-shadow:none}}
+</style>
+</head>
+<body data-id="0" class="min-h-screen">
+<app-icon data-id="1" hidden data-icon="trending-up" data-palette="Green"></app-icon>
+<app-disclaimer data-id="2" intent="legal"></app-disclaimer>
+
+<!-- LOADER -->
+<div data-id="3" id="loader-overlay-ab12" class="loader-overlay">
+<div data-id="4" class="flex flex-col items-center gap-4">
+<div data-id="5" class="flex gap-1"><div data-id="6" class="loader-brick" style="animation:stackBricks 0.4s ease forwards;animation-delay:0s"></div><div data-id="7" class="loader-brick" style="animation:stackBricks 0.4s ease forwards;animation-delay:0.15s"></div><div data-id="8" class="loader-brick" style="animation:stackBricks 0.4s ease forwards;animation-delay:0.3s"></div></div>
+<div data-id="9" class="flex gap-1 -mt-1"><div data-id="10" class="loader-brick" style="animation:stackBricks 0.4s ease forwards;animation-delay:0.45s"></div><div data-id="11" class="loader-brick" style="animation:stackBricks 0.4s ease forwards;animation-delay:0.6s"></div></div>
+<p data-id="12" class="text-gold-500 text-2xl font-bold mt-4" style="font-family:'Space Grotesk',sans-serif;">ELEVATE</p>
+<p data-id="13" class="text-gray-400 text-sm">Stacking your future...</p>
+</div>
+</div>
+
+<!-- FLOATING MONEY -->
+<div data-id="14" class="money-float" style="top:10%;left:5%">$</div>
+<div data-id="15" class="money-float" style="top:25%;right:8%;animation-delay:1.5s">$</div>
+<div data-id="16" class="money-float" style="top:60%;right:4%;animation-delay:2s">$</div>
+<div data-id="17" class="money-float" style="top:80%;left:7%;animation-delay:4s">$</div>
+
+<!-- NAVIGATION -->
+<nav data-id="18" id="main-nav-ef56" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 no-print">
+<div data-id="19" class="max-w-7xl mx-auto px-4">
+<div data-id="20" class="flex items-center justify-between h-14">
+<a data-id="21" href="#hero" class="text-gold-500 font-extrabold text-lg" style="font-family:'Space Grotesk',sans-serif;">ELEVATE</a>
+<div data-id="22" class="hidden xl:flex items-center gap-0.5 text-[11px]">
+<a data-id="23" href="#blueprint" class="px-2 py-1.5 rounded-lg hover:bg-navy-700 transition text-gray-300 hover:text-white">Blueprint</a>
+<a data-id="24" href="#portfolio" class="px-2 py-1.5 rounded-lg hover:bg-navy-700 transition text-gray-300 hover:text-white">Portfolio</a>
+<a data-id="25" href="#skills" class="px-2 py-1.5 rounded-lg hover:bg-navy-700 transition text-gray-300 hover:text-white">Skills</a>
+<a data-id="26" href="#resume" class="px-2 py-1.5 rounded-lg hover:bg-navy-700 transition text-gray-300 hover:text-white">Builder</a>
+<a data-id="27" href="#apply" class="px-2 py-1.5 rounded-lg hover:bg-navy-700 transition text-gray-300 hover:text-white">Jobs</a>
+<a data-id="28" href="#interview" class="px-2 py-1.5 rounded-lg hover:bg-navy-700 transition text-gray-300 hover:text-white">Interview</a>
+<a data-id="29" href="#rights" class="px-2 py-1.5 rounded-lg hover:bg-navy-700 transition text-gray-300 hover:text-white">Rights</a>
+<a data-id="30" href="#resources" class="px-2 py-1.5 rounded-lg hover:bg-navy-700 transition text-gray-300 hover:text-white">Resources</a>
+<a data-id="31" href="#calculator" class="px-2 py-1.5 rounded-lg hover:bg-navy-700 transition text-gray-300 hover:text-white">Calculator</a>
+<a data-id="32" href="#expect" class="px-2 py-1.5 rounded-lg hover:bg-navy-700 transition text-gray-300 hover:text-white flex items-center gap-1">What to Expect <span data-id="33" class="text-[10px]">&#x1F52E;</span></a>
+</div>
+<div data-id="34" class="hidden xl:flex items-center gap-2">
+<div data-id="35" class="flex bg-navy-700 rounded-full p-0.5 border border-royal-500/30">
+<button data-id="36" id="age-15-btn-gh78" class="age-toggle-btn active-age px-3 py-1 rounded-full text-xs font-semibold">15-16</button>
+<button data-id="37" id="age-17-btn-ij90" class="age-toggle-btn px-3 py-1 rounded-full text-xs font-semibold text-gray-400">17-18</button>
+</div>
+</div>
+<button data-id="38" id="mobile-menu-btn-kl12" class="xl:hidden p-2 text-gray-300"><i data-id="39" data-lucide="menu" class="w-6 h-6"></i></button>
+</div>
+</div>
+</nav>
+
+<!-- MOBILE NAV -->
+<div data-id="40" id="mobile-menu-mn34" class="hidden fixed inset-0 bg-navy-900/98 z-[60] flex flex-col p-6 overflow-y-auto">
+<div data-id="41" class="flex justify-between items-center mb-6">
+<span data-id="42" class="text-gold-500 font-extrabold text-xl" style="font-family:'Space Grotesk',sans-serif;">ELEVATE</span>
+<button data-id="43" id="mobile-menu-close-op56" class="p-2 text-gray-300"><i data-id="44" data-lucide="x" class="w-6 h-6"></i></button>
+</div>
+<div data-id="45" class="flex bg-navy-700 rounded-full p-1 border border-royal-500/30 mb-6 self-center">
+<button data-id="46" id="age-15-btn-mob-qr78" class="age-toggle-btn active-age px-5 py-2 rounded-full text-sm font-semibold">15-16</button>
+<button data-id="47" id="age-17-btn-mob-st90" class="age-toggle-btn px-5 py-2 rounded-full text-sm font-semibold text-gray-400">17-18</button>
+</div>
+<div data-id="48" class="flex flex-col gap-1">
+<a data-id="49" href="#blueprint" class="mobile-nav-link px-4 py-3 rounded-xl hover:bg-navy-700 text-gray-200">Blueprint</a>
+<a data-id="50" href="#portfolio" class="mobile-nav-link px-4 py-3 rounded-xl hover:bg-navy-700 text-gray-200">Portfolio</a>
+<a data-id="51" href="#skills" class="mobile-nav-link px-4 py-3 rounded-xl hover:bg-navy-700 text-gray-200">Skills</a>
+<a data-id="52" href="#resume" class="mobile-nav-link px-4 py-3 rounded-xl hover:bg-navy-700 text-gray-200">Resume Builder</a>
+<a data-id="53" href="#apply" class="mobile-nav-link px-4 py-3 rounded-xl hover:bg-navy-700 text-gray-200">Jobs</a>
+<a data-id="54" href="#interview" class="mobile-nav-link px-4 py-3 rounded-xl hover:bg-navy-700 text-gray-200">Interview</a>
+<a data-id="55" href="#rights" class="mobile-nav-link px-4 py-3 rounded-xl hover:bg-navy-700 text-gray-200">Rights</a>
+<a data-id="56" href="#resources" class="mobile-nav-link px-4 py-3 rounded-xl hover:bg-navy-700 text-gray-200">Resources</a>
+<a data-id="57" href="#calculator" class="mobile-nav-link px-4 py-3 rounded-xl hover:bg-navy-700 text-gray-200">Calculator</a>
+<a data-id="58" href="#expect" class="mobile-nav-link px-4 py-3 rounded-xl hover:bg-navy-700 text-gray-200">What to Expect &#x1F52E;</a>
+</div>
+</div>
+
+<!-- PROGRESS BAR -->
+<div data-id="59" class="fixed top-14 left-0 right-0 z-40 h-1 bg-navy-800 no-print">
+<div data-id="60" id="scroll-progress-uv12" class="h-full bg-gradient-to-r from-royal-400 via-money-500 to-gold-500 transition-all duration-150" style="width:0%"></div>
+</div>
+
+<!-- BADGES -->
+<div data-id="61" id="badges-panel-wx34" class="fixed right-3 top-20 z-40 hidden xl:block">
+<div data-id="62" class="bg-navy-800/90 backdrop-blur border border-royal-500/20 rounded-2xl p-2 w-14">
+<div data-id="63" class="flex flex-col gap-1.5 items-center">
+<div data-id="64" class="badge-item badge-locked text-xl cursor-help" data-badge="blueprint" title="Blueprint Builder">&#x1F9F1;</div>
+<div data-id="65" class="badge-item badge-locked text-xl cursor-help" data-badge="portfolio" title="Portfolio Pro">&#x1F4BC;</div>
+<div data-id="66" class="badge-item badge-locked text-xl cursor-help" data-badge="skills" title="Skill Stacker">&#x1F4AA;</div>
+<div data-id="67" class="badge-item badge-locked text-xl cursor-help" data-badge="resume" title="Resume Master">&#x1F4C4;</div>
+<div data-id="68" class="badge-item badge-locked text-xl cursor-help" data-badge="interview" title="Interview Ready">&#x1F3A4;</div>
+<div data-id="69" class="badge-item badge-locked text-xl cursor-help" data-badge="rights" title="Law Scholar">&#x2696;&#xFE0F;</div>
+<div data-id="70" class="badge-item badge-locked text-xl cursor-help" data-badge="calculator" title="Money Counter">&#x1F9EE;</div>
+<div data-id="71" class="badge-item badge-locked text-xl cursor-help" data-badge="expect" title="Life Ready">&#x1F52E;</div>
+</div>
+</div>
+</div>
+
+<!-- TIP MODAL -->
+<div data-id="72" id="tip-modal-overlay" class="tip-modal-overlay">
+<div data-id="73" class="tip-modal">
+<div data-id="74" class="flex justify-between items-start mb-3">
+<h3 data-id="75" id="tip-modal-title" class="text-lg font-bold text-gold-500" style="font-family:'Space Grotesk',sans-serif;"></h3>
+<button data-id="76" id="tip-modal-close" class="text-gray-500 hover:text-white p-1"><i data-id="77" data-lucide="x" class="w-5 h-5"></i></button>
+</div>
+<div data-id="78" id="tip-modal-body" class="text-sm text-gray-300 space-y-3"></div>
+</div>
+</div>
+
+<main data-id="79">
+
+<!-- HERO -->
+<section data-id="80" id="hero" class="relative min-h-screen flex items-center justify-center brick-pattern overflow-hidden pt-16">
+<div data-id="81" class="absolute inset-0 bg-gradient-to-b from-navy-900 via-navy-900/90 to-navy-800"></div>
+<div data-id="82" class="relative z-10 text-center px-4 max-w-4xl mx-auto">
+<div data-id="83" class="mb-6 inline-block">
+<p data-id="84" class="text-5xl md:text-8xl font-black tracking-tight" style="font-family:'Space Grotesk',sans-serif;color:#FFD700;text-shadow:3px 3px 0 #B45309,6px 6px 0 rgba(180,83,9,0.3);">ELEVATE</p>
+</div>
+<p data-id="85" class="text-xl md:text-3xl font-bold text-white mb-2">Stack Your Future, Brick by Brick</p>
+<p data-id="86" class="text-base md:text-lg text-gray-400 mb-8 max-w-2xl mx-auto">The Ultimate Youth Workforce Development Toolkit for teens ages 15-18. Level up your career game — one brick at a time.</p>
+<div data-id="87" class="flex flex-col sm:flex-row gap-4 justify-center">
+<a data-id="88" href="#blueprint" class="inline-flex items-center gap-2 bg-money-500 hover:bg-money-600 text-navy-900 font-bold px-8 py-4 rounded-xl text-lg transition"><i data-id="89" data-lucide="rocket" class="w-5 h-5"></i> Start Building</a>
+<a data-id="90" href="#resume" class="inline-flex items-center gap-2 bg-navy-700 hover:bg-navy-600 text-gold-500 font-bold px-8 py-4 rounded-xl text-lg border border-gold-500/30 transition"><i data-id="91" data-lucide="file-text" class="w-5 h-5"></i> Build Resume</a>
+</div>
+<div data-id="92" class="mt-10 flex justify-center gap-8 text-sm text-gray-500">
+<div data-id="93" class="text-center"><i data-id="94" data-lucide="layers" class="w-8 h-8 mx-auto mb-1 text-gold-500"></i>11 Sections</div>
+<div data-id="95" class="text-center"><i data-id="96" data-lucide="mouse-pointer-click" class="w-8 h-8 mx-auto mb-1 text-money-400"></i>Interactive</div>
+<div data-id="97" class="text-center"><i data-id="98" data-lucide="heart" class="w-8 h-8 mx-auto mb-1 text-red-400"></i>Free Forever</div>
+</div>
+</div>
+</section>
+
+<div data-id="99" class="section-divider"></div>
+
+<!-- SECTION 1: BLUEPRINT -->
+<section data-id="100" id="blueprint" class="py-16 md:py-20 px-4 relative" data-section="blueprint">
+<div data-id="101" class="max-w-6xl mx-auto">
+<div data-id="102" class="text-center mb-10">
+<p data-id="103" class="text-money-400 text-sm font-bold uppercase tracking-widest mb-2">Section 1</p>
+<h2 data-id="104" class="text-3xl md:text-5xl font-black gradient-text mb-3">BUILD THE BLUEPRINT</h2>
+<p data-id="105" class="text-gray-400 text-lg">What You Need vs. What You Don't</p>
+</div>
+<div data-id="106" class="grid md:grid-cols-2 gap-6">
+<div data-id="107" class="bg-navy-800 rounded-2xl border border-money-500/20 overflow-hidden">
+<div data-id="108" class="bg-money-500/10 px-6 py-3 border-b border-money-500/20 flex items-center gap-3">
+<i data-id="109" data-lucide="check-circle" class="w-6 h-6 text-money-400"></i>
+<div data-id="110"><h3 data-id="111" class="text-lg font-bold text-money-400">What You Need</h3><p data-id="112" class="text-xs text-gray-400">The Foundation Bricks</p></div>
+</div>
+<div data-id="113" class="p-3" id="need-list-a1"></div>
+</div>
+<div data-id="114" class="bg-navy-800 rounded-2xl border border-red-500/20 overflow-hidden">
+<div data-id="115" class="bg-red-500/10 px-6 py-3 border-b border-red-500/20 flex items-center gap-3">
+<i data-id="116" data-lucide="x-circle" class="w-6 h-6 text-red-400"></i>
+<div data-id="117"><h3 data-id="118" class="text-lg font-bold text-red-400">What You Don't Need</h3><p data-id="119" class="text-xs text-gray-400">Drop These Bricks</p></div>
+</div>
+<div data-id="120" class="p-3" id="dont-need-list-b2"></div>
+</div>
+</div>
+<div data-id="121" class="mt-6 text-center"><button data-id="122" class="strategy-tip-btn px-5 py-2.5 rounded-xl bg-gold-500/10 border border-gold-500/30 text-gold-400 text-sm font-bold hover:bg-gold-500/20 transition inline-flex items-center gap-2" data-tip="blueprint-strategy"><i data-id="123" data-lucide="lightbulb" class="w-4 h-4"></i> Strategy Tips</button></div>
+</div>
+</section>
+
+<div data-id="124" class="section-divider"></div>
+
+<!-- SECTION 2: PORTFOLIO -->
+<section data-id="125" id="portfolio" class="py-16 md:py-20 px-4 stripe-bg relative" data-section="portfolio">
+<div data-id="126" class="absolute inset-0 bg-navy-900/95"></div>
+<div data-id="127" class="relative z-10 max-w-5xl mx-auto">
+<div data-id="128" class="text-center mb-10">
+<p data-id="129" class="text-money-400 text-sm font-bold uppercase tracking-widest mb-2">Section 2</p>
+<h2 data-id="130" class="text-3xl md:text-5xl font-black gradient-text mb-3">BUILD YOUR BAG</h2>
+<p data-id="131" class="text-gray-400 text-lg">Creating a Youth Workforce Portfolio — 10 Rungs to the Top</p>
+</div>
+<div data-id="132" class="relative max-w-3xl mx-auto">
+<div data-id="133" class="absolute left-6 md:left-10 top-0 bottom-0 w-1 bg-gradient-to-b from-gold-500 via-money-500 to-royal-400 rounded-full"></div>
+<div data-id="134" class="space-y-3" id="portfolio-steps-c3"></div>
+</div>
+<div data-id="135" class="mt-10 max-w-3xl mx-auto bg-navy-800 rounded-2xl border border-gold-500/20 p-6">
+<h3 data-id="136" class="text-lg font-bold text-gold-500 mb-2 flex items-center gap-2"><i data-id="137" data-lucide="check-square" class="w-5 h-5"></i> Portfolio Checklist</h3>
+<p data-id="138" class="text-sm text-gray-400 mb-4">Check off each item as you complete it!</p>
+<div data-id="139" class="w-full bg-navy-700 rounded-full h-3 mb-4 overflow-hidden">
+<div data-id="140" id="portfolio-progress-ef12" class="h-full bg-gradient-to-r from-money-500 to-gold-500 rounded-full transition-all duration-500" style="width:0%"></div>
+</div>
+<div data-id="141" class="grid grid-cols-1 sm:grid-cols-2 gap-2" id="portfolio-checklist-d4"></div>
+</div>
+<div data-id="142" class="mt-6 text-center"><button data-id="143" class="strategy-tip-btn px-5 py-2.5 rounded-xl bg-gold-500/10 border border-gold-500/30 text-gold-400 text-sm font-bold hover:bg-gold-500/20 transition inline-flex items-center gap-2" data-tip="portfolio-strategy"><i data-id="144" data-lucide="lightbulb" class="w-4 h-4"></i> Strategy Tips</button></div>
+</div>
+</section>
+
+<div data-id="145" class="section-divider"></div>
+
+<!-- SECTION 3: TRANSFERABLE SKILLS -->
+<section data-id="146" id="skills" class="py-16 md:py-20 px-4" data-section="skills">
+<div data-id="147" class="max-w-6xl mx-auto">
+<div data-id="148" class="text-center mb-8">
+<p data-id="149" class="text-money-400 text-sm font-bold uppercase tracking-widest mb-2">Section 3</p>
+<h2 data-id="150" class="text-3xl md:text-5xl font-black gradient-text mb-3">YOU ALREADY HAVE SKILLS</h2>
+<p data-id="151" class="text-gray-400 text-lg">Turn Your Daily Life Into Resume Gold — Tap a card to flip it!</p>
+</div>
+<div data-id="152" class="flex flex-wrap gap-2 mb-6 justify-center" id="skills-tabs-e5">
+<button data-id="153" class="skills-cat-btn px-4 py-2 rounded-full text-xs font-bold bg-money-500 text-navy-900" data-cat="social">Social Media & Content</button>
+<button data-id="154" class="skills-cat-btn px-4 py-2 rounded-full text-xs font-bold bg-navy-700 text-gray-400" data-cat="gaming">Gaming & Tech</button>
+<button data-id="155" class="skills-cat-btn px-4 py-2 rounded-full text-xs font-bold bg-navy-700 text-gray-400" data-cat="home">Home & Family</button>
+<button data-id="156" class="skills-cat-btn px-4 py-2 rounded-full text-xs font-bold bg-navy-700 text-gray-400" data-cat="school">School & Activities</button>
+<button data-id="157" class="skills-cat-btn px-4 py-2 rounded-full text-xs font-bold bg-navy-700 text-gray-400" data-cat="t2t">T2T Program Skills</button>
+</div>
+<div data-id="158" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4" id="skills-grid-kl78"></div>
+<div data-id="159" class="mt-6 text-center"><button data-id="160" class="strategy-tip-btn px-5 py-2.5 rounded-xl bg-gold-500/10 border border-gold-500/30 text-gold-400 text-sm font-bold hover:bg-gold-500/20 transition inline-flex items-center gap-2" data-tip="skills-strategy"><i data-id="161" data-lucide="lightbulb" class="w-4 h-4"></i> Strategy Tips</button></div>
+</div>
+</section>
+
+<div data-id="162" class="section-divider"></div>
+
+<!-- SECTION 4: RESUME / COVER LETTER / REFERENCE BUILDER -->
+<section data-id="163" id="resume" class="py-16 md:py-20 px-4 stripe-bg relative" data-section="resume">
+<div data-id="164" class="absolute inset-0 bg-navy-900/95"></div>
+<div data-id="165" class="relative z-10 max-w-7xl mx-auto">
+<div data-id="166" class="text-center mb-8">
+<p data-id="167" class="text-money-400 text-sm font-bold uppercase tracking-widest mb-2">Section 4</p>
+<h2 data-id="168" class="text-3xl md:text-5xl font-black gradient-text mb-3">THE MONEY MAKER</h2>
+<p data-id="169" class="text-gray-400 text-lg">Interactive Resume, Cover Letter & Reference Page Builder</p>
+</div>
+<div data-id="170" class="flex gap-1 mb-6 justify-center bg-navy-800 rounded-xl p-1 max-w-md mx-auto border border-navy-700">
+<button data-id="171" id="tab-resume-f6" class="builder-tab flex-1 px-4 py-2.5 rounded-lg text-sm font-bold tab-btn-active" data-tab="resume">Resume</button>
+<button data-id="172" id="tab-cover-g7" class="builder-tab flex-1 px-4 py-2.5 rounded-lg text-sm font-bold text-gray-400 bg-navy-700" data-tab="cover">Cover Letter</button>
+<button data-id="173" id="tab-ref-h8" class="builder-tab flex-1 px-4 py-2.5 rounded-lg text-sm font-bold text-gray-400 bg-navy-700" data-tab="ref">References</button>
+</div>
+<div data-id="174" id="panel-resume-i9" class="builder-panel">
+<div data-id="175" class="grid lg:grid-cols-2 gap-6">
+<div data-id="176" class="space-y-4 max-h-[80vh] overflow-y-auto pr-2">
+<div data-id="177" class="bg-navy-800 rounded-xl border border-navy-700 p-4">
+<h4 data-id="178" class="text-sm font-bold text-gold-500 mb-3 flex items-center gap-2"><i data-id="179" data-lucide="user" class="w-4 h-4"></i> Contact Info</h4>
+<div data-id="180" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+<div data-id="181"><label data-id="182" class="text-xs text-gray-400 mb-1 block">Full Name *</label><input data-id="183" id="r-name-j1" class="builder-input" placeholder="Alex Johnson" /></div>
+<div data-id="184"><label data-id="185" class="text-xs text-gray-400 mb-1 block">Phone *</label><input data-id="186" id="r-phone-k2" class="builder-input" placeholder="(925) 555-0123" /></div>
+<div data-id="187"><label data-id="188" class="text-xs text-gray-400 mb-1 block">Email *</label><input data-id="189" id="r-email-l3" class="builder-input" placeholder="alex.johnson@email.com" /></div>
+<div data-id="190"><label data-id="191" class="text-xs text-gray-400 mb-1 block">City, State *</label><input data-id="192" id="r-city-m4" class="builder-input" placeholder="Concord, CA" /></div>
+</div>
+</div>
+<div data-id="193" class="bg-navy-800 rounded-xl border border-navy-700 p-4">
+<h4 data-id="194" class="text-sm font-bold text-gold-500 mb-3 flex items-center gap-2"><i data-id="195" data-lucide="target" class="w-4 h-4"></i> Objective</h4>
+<div data-id="196" class="space-y-3">
+<div data-id="197"><label data-id="198" class="text-xs text-gray-400 mb-1 block">Job Type</label>
+<select data-id="199" id="r-jobtype-n5" class="builder-input"><option data-id="200" value="">Select job type...</option><option data-id="201">Fast Food</option><option data-id="202">Retail</option><option data-id="203">Childcare</option><option data-id="204">Tutoring</option><option data-id="205">Youth Development</option><option data-id="206">Office/Admin</option><option data-id="207">Other</option></select></div>
+<div data-id="208"><label data-id="209" class="text-xs text-gray-400 mb-1 block">Objective Statement</label><textarea data-id="210" id="r-objective-o6" class="builder-input" rows="2" placeholder="Motivated student seeking..."></textarea></div>
+</div>
+</div>
+<div data-id="211" class="bg-navy-800 rounded-xl border border-navy-700 p-4">
+<h4 data-id="212" class="text-sm font-bold text-gold-500 mb-3 flex items-center gap-2"><i data-id="213" data-lucide="graduation-cap" class="w-4 h-4"></i> Education</h4>
+<div data-id="214" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+<div data-id="215"><label data-id="216" class="text-xs text-gray-400 mb-1 block">School Name</label><input data-id="217" id="r-school-p7" class="builder-input" placeholder="Concord High School" /></div>
+<div data-id="218"><label data-id="219" class="text-xs text-gray-400 mb-1 block">City, State</label><input data-id="220" id="r-schoolcity-q8" class="builder-input" placeholder="Concord, CA" /></div>
+<div data-id="221"><label data-id="222" class="text-xs text-gray-400 mb-1 block">Expected Graduation</label><input data-id="223" id="r-grad-r9" class="builder-input" placeholder="June 2028" /></div>
+<div data-id="224"><label data-id="225" class="text-xs text-gray-400 mb-1 block">GPA <span data-id="226" class="text-gray-600">(optional)</span></label>
+<div data-id="227" class="flex items-center gap-2"><input data-id="228" id="r-gpa-s1" class="builder-input flex-1" placeholder="3.5" /><label data-id="229" class="flex items-center gap-1 text-xs text-gray-400 whitespace-nowrap"><input data-id="230" type="checkbox" id="r-gpa-show-t2" checked class="accent-green-500" /> Show</label></div></div>
+</div>
+</div>
+<div data-id="231" class="bg-navy-800 rounded-xl border border-navy-700 p-4">
+<h4 data-id="232" class="text-sm font-bold text-gold-500 mb-3 flex items-center gap-2"><i data-id="233" data-lucide="wrench" class="w-4 h-4"></i> Skills</h4>
+<p data-id="234" class="text-xs text-gray-500 mb-2">Click to select skills:</p>
+<div data-id="235" class="mb-2"><p data-id="236" class="text-xs text-money-400 font-bold mb-1">Hard Skills</p><div data-id="237" class="flex flex-wrap gap-1" id="hard-skills-chips-u3"></div></div>
+<div data-id="238" class="mb-2"><p data-id="239" class="text-xs text-gold-400 font-bold mb-1">Soft Skills</p><div data-id="240" class="flex flex-wrap gap-1" id="soft-skills-chips-v4"></div></div>
+<div data-id="241"><label data-id="242" class="text-xs text-gray-400 mb-1 block">Custom Skills (comma separated)</label><input data-id="243" id="r-custom-skills-w5" class="builder-input" placeholder="Bilingual (English/Spanish), Coding" /></div>
+</div>
+<div data-id="244" class="bg-navy-800 rounded-xl border border-navy-700 p-4">
+<h4 data-id="245" class="text-sm font-bold text-gold-500 mb-3 flex items-center gap-2"><i data-id="246" data-lucide="briefcase" class="w-4 h-4"></i> Experience</h4>
+<div data-id="247" id="exp-entries-x6" class="space-y-4"></div>
+<button data-id="248" id="add-exp-btn-y7" class="mt-3 w-full py-2 rounded-lg border border-dashed border-money-500/30 text-money-400 text-sm font-semibold hover:bg-money-500/10 transition flex items-center justify-center gap-1"><i data-id="249" data-lucide="plus" class="w-4 h-4"></i> Add Experience</button>
+</div>
+<div data-id="250" class="bg-navy-800 rounded-xl border border-navy-700 p-4">
+<h4 data-id="251" class="text-sm font-bold text-gold-500 mb-3 flex items-center gap-2"><i data-id="252" data-lucide="heart-handshake" class="w-4 h-4"></i> Volunteer / Community Service</h4>
+<div data-id="253" id="vol-entries-z8" class="space-y-4"></div>
+<button data-id="254" id="add-vol-btn-a9" class="mt-3 w-full py-2 rounded-lg border border-dashed border-money-500/30 text-money-400 text-sm font-semibold hover:bg-money-500/10 transition flex items-center justify-center gap-1"><i data-id="255" data-lucide="plus" class="w-4 h-4"></i> Add Volunteer Entry</button>
+</div>
+<div data-id="256" class="bg-navy-800 rounded-xl border border-navy-700 p-4">
+<h4 data-id="257" class="text-sm font-bold text-gold-500 mb-3"><i data-id="258" data-lucide="award" class="w-4 h-4 inline mr-1"></i> Awards & Activities</h4>
+<textarea data-id="259" id="r-awards-b1" class="builder-input" rows="2" placeholder="Honor Roll, Varsity Basketball, Debate Club"></textarea>
+</div>
+</div>
+<div data-id="260" class="sticky top-20">
+<div data-id="261" class="flex gap-2 mb-3 no-print">
+<button data-id="262" id="print-resume-c2" class="flex-1 py-2 rounded-lg bg-money-500 text-navy-900 font-bold text-sm flex items-center justify-center gap-1"><i data-id="263" data-lucide="printer" class="w-4 h-4"></i> Print</button>
+<button data-id="264" id="copy-resume-d3" class="flex-1 py-2 rounded-lg bg-navy-700 border border-navy-600 text-gray-300 font-bold text-sm flex items-center justify-center gap-1"><i data-id="265" data-lucide="copy" class="w-4 h-4"></i> Copy Text</button>
+</div>
+<div data-id="266" id="resume-preview-e4" class="preview-resume shadow-2xl"></div>
+</div>
+</div>
+</div>
+<div data-id="267" id="panel-cover-f5" class="builder-panel hidden">
+<div data-id="268" class="grid lg:grid-cols-2 gap-6">
+<div data-id="269" class="space-y-4 max-h-[80vh] overflow-y-auto pr-2">
+<div data-id="270" class="bg-navy-800 rounded-xl border border-navy-700 p-4">
+<h4 data-id="271" class="text-sm font-bold text-gold-500 mb-3">Your Info</h4>
+<div data-id="272" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+<div data-id="273"><label data-id="274" class="text-xs text-gray-400 mb-1 block">Your Name</label><input data-id="275" id="cl-name-g6" class="builder-input" placeholder="Your full name" /></div>
+<div data-id="276"><label data-id="277" class="text-xs text-gray-400 mb-1 block">Phone</label><input data-id="278" id="cl-phone-h7" class="builder-input" placeholder="(925) 555-0123" /></div>
+<div data-id="279"><label data-id="280" class="text-xs text-gray-400 mb-1 block">Email</label><input data-id="281" id="cl-email-i8" class="builder-input" placeholder="you@email.com" /></div>
+<div data-id="282"><label data-id="283" class="text-xs text-gray-400 mb-1 block">City, State</label><input data-id="284" id="cl-city-j9" class="builder-input" placeholder="Concord, CA" /></div>
+</div>
+</div>
+<div data-id="285" class="bg-navy-800 rounded-xl border border-navy-700 p-4">
+<h4 data-id="286" class="text-sm font-bold text-gold-500 mb-3">Employer Info</h4>
+<div data-id="287" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+<div data-id="288"><label data-id="289" class="text-xs text-gray-400 mb-1 block">Hiring Manager Name</label><input data-id="290" id="cl-manager-k1" class="builder-input" placeholder="Hiring Manager" /></div>
+<div data-id="291"><label data-id="292" class="text-xs text-gray-400 mb-1 block">Company Name</label><input data-id="293" id="cl-company-l2" class="builder-input" placeholder="Company Inc." /></div>
+<div data-id="294"><label data-id="295" class="text-xs text-gray-400 mb-1 block">Position</label><input data-id="296" id="cl-position-m3" class="builder-input" placeholder="Crew Member" /></div>
+<div data-id="297"><label data-id="298" class="text-xs text-gray-400 mb-1 block">How did you hear?</label>
+<select data-id="299" id="cl-source-n4" class="builder-input"><option data-id="300">Online</option><option data-id="301">Walk-in</option><option data-id="302">Friend/Family</option><option data-id="303">School</option><option data-id="304">Job Fair</option><option data-id="305">Workforce Program</option><option data-id="306">Other</option></select></div>
+</div>
+</div>
+<div data-id="307" class="bg-navy-800 rounded-xl border border-navy-700 p-4">
+<h4 data-id="308" class="text-sm font-bold text-gold-500 mb-3">Letter Body</h4>
+<div data-id="309" class="space-y-3">
+<div data-id="310"><label data-id="311" class="text-xs text-gray-400 mb-1 block">Why You — Skills & Experience</label><textarea data-id="312" id="cl-why-o5" class="builder-input" rows="3" placeholder="Tell them what skills and experience you bring..."></textarea></div>
+<div data-id="313"><label data-id="314" class="text-xs text-gray-400 mb-1 block">Why This Company</label><textarea data-id="315" id="cl-whycompany-p6" class="builder-input" rows="3" placeholder="Why do you want to work here specifically?"></textarea></div>
+</div>
+</div>
+</div>
+<div data-id="316" class="sticky top-20">
+<div data-id="317" class="flex gap-2 mb-3 no-print">
+<button data-id="318" id="print-cover-q7" class="flex-1 py-2 rounded-lg bg-money-500 text-navy-900 font-bold text-sm flex items-center justify-center gap-1"><i data-id="319" data-lucide="printer" class="w-4 h-4"></i> Print</button>
+<button data-id="320" id="copy-cover-r8" class="flex-1 py-2 rounded-lg bg-navy-700 border border-navy-600 text-gray-300 font-bold text-sm flex items-center justify-center gap-1"><i data-id="321" data-lucide="copy" class="w-4 h-4"></i> Copy Text</button>
+</div>
+<div data-id="322" id="cover-preview-s9" class="preview-resume shadow-2xl"></div>
+</div>
+</div>
+</div>
+<div data-id="323" id="panel-ref-t1" class="builder-panel hidden">
+<div data-id="324" class="grid lg:grid-cols-2 gap-6">
+<div data-id="325" class="space-y-4 max-h-[80vh] overflow-y-auto pr-2">
+<div data-id="326" class="bg-navy-800 rounded-xl border border-navy-700 p-4">
+<h4 data-id="327" class="text-sm font-bold text-gold-500 mb-3">Your Header</h4>
+<p data-id="328" class="text-xs text-gray-500 mb-2">Auto-fills from Resume if completed.</p>
+<div data-id="329" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+<div data-id="330"><label data-id="331" class="text-xs text-gray-400 mb-1 block">Full Name</label><input data-id="332" id="ref-name-u2" class="builder-input" placeholder="Your Name" /></div>
+<div data-id="333"><label data-id="334" class="text-xs text-gray-400 mb-1 block">Phone</label><input data-id="335" id="ref-phone-v3" class="builder-input" /></div>
+<div data-id="336"><label data-id="337" class="text-xs text-gray-400 mb-1 block">Email</label><input data-id="338" id="ref-email-w4" class="builder-input" /></div>
+<div data-id="339"><label data-id="340" class="text-xs text-gray-400 mb-1 block">City, State</label><input data-id="341" id="ref-city-x5" class="builder-input" /></div>
+</div>
+</div>
+<div data-id="342" id="ref-entries-y6" class="space-y-4"></div>
+<button data-id="343" id="add-ref-btn-z7" class="w-full py-2 rounded-lg border border-dashed border-money-500/30 text-money-400 text-sm font-semibold hover:bg-money-500/10 transition flex items-center justify-center gap-1"><i data-id="344" data-lucide="plus" class="w-4 h-4"></i> Add Reference (max 4)</button>
+<div data-id="345" class="bg-gold-500/10 border border-gold-500/20 rounded-xl p-4 mt-2">
+<h4 data-id="346" class="text-sm font-bold text-gold-400 mb-2">Reference Tips</h4>
+<ul data-id="347" class="text-xs text-gray-400 space-y-1">
+<li data-id="348" class="flex items-start gap-1"><i data-id="349" data-lucide="check" class="w-3 h-3 text-money-400 mt-0.5 flex-shrink-0"></i> Always ASK permission before listing someone</li>
+<li data-id="350" class="flex items-start gap-1"><i data-id="351" data-lucide="check" class="w-3 h-3 text-money-400 mt-0.5 flex-shrink-0"></i> Choose people who know your work ethic</li>
+<li data-id="352" class="flex items-start gap-1"><i data-id="353" data-lucide="check" class="w-3 h-3 text-money-400 mt-0.5 flex-shrink-0"></i> Give your references a heads-up before applying</li>
+<li data-id="354" class="flex items-start gap-1"><i data-id="355" data-lucide="x" class="w-3 h-3 text-red-400 mt-0.5 flex-shrink-0"></i> Never list family members</li>
+</ul>
+</div>
+</div>
+<div data-id="356" class="sticky top-20">
+<div data-id="357" class="flex gap-2 mb-3 no-print">
+<button data-id="358" id="print-ref-a8" class="flex-1 py-2 rounded-lg bg-money-500 text-navy-900 font-bold text-sm flex items-center justify-center gap-1"><i data-id="359" data-lucide="printer" class="w-4 h-4"></i> Print</button>
+</div>
+<div data-id="360" id="ref-preview-b9" class="preview-resume shadow-2xl"></div>
+</div>
+</div>
+</div>
+<div data-id="361" class="mt-8 grid grid-cols-1 sm:grid-cols-2 gap-4 max-w-3xl mx-auto">
+<div data-id="362" class="bg-money-500/10 border border-money-500/20 rounded-xl p-4">
+<h4 data-id="363" class="text-money-400 font-bold text-sm mb-2 flex items-center gap-1"><i data-id="364" data-lucide="check-circle" class="w-4 h-4"></i> DO's</h4>
+<ul data-id="365" class="text-xs text-gray-400 space-y-1"><li data-id="366">Use action verbs</li><li data-id="367">Keep to 1 page</li><li data-id="368">Proofread!</li><li data-id="369">Consistent formatting</li><li data-id="370">Tailor to each job</li><li data-id="371">Professional email</li></ul>
+</div>
+<div data-id="372" class="bg-red-500/10 border border-red-500/20 rounded-xl p-4">
+<h4 data-id="373" class="text-red-400 font-bold text-sm mb-2 flex items-center gap-1"><i data-id="374" data-lucide="x-circle" class="w-4 h-4"></i> DON'Ts</h4>
+<ul data-id="375" class="text-xs text-gray-400 space-y-1"><li data-id="376">Include age/birthdate</li><li data-id="377">Lie about experience</li><li data-id="378">Use slang/emoji</li><li data-id="379">Include a selfie</li><li data-id="380">Fancy fonts/colors</li><li data-id="381">Forget contact info</li></ul>
+</div>
+</div>
+</div>
+</section>
+
+<div data-id="382" class="section-divider"></div>
+
+<!-- SECTION 5: JOBS -->
+<section data-id="383" id="apply" class="py-16 md:py-20 px-4" data-section="apply">
+<div data-id="384" class="max-w-6xl mx-auto">
+<div data-id="385" class="text-center mb-8">
+<p data-id="386" class="text-money-400 text-sm font-bold uppercase tracking-widest mb-2">Section 5</p>
+<h2 data-id="387" class="text-3xl md:text-5xl font-black gradient-text mb-3">PULL UP & GET PAID</h2>
+<p data-id="388" class="text-gray-400 text-lg">Comprehensive Job Guide — Filtered by Age</p>
+</div>
+<div data-id="389" class="flex flex-wrap gap-2 mb-6 justify-center" id="job-tabs-c1"></div>
+<div data-id="390" id="jobs-container-d2" class="grid md:grid-cols-2 gap-4"></div>
+<div data-id="391" class="mt-6 text-center"><button data-id="392" class="strategy-tip-btn px-5 py-2.5 rounded-xl bg-gold-500/10 border border-gold-500/30 text-gold-400 text-sm font-bold hover:bg-gold-500/20 transition inline-flex items-center gap-2" data-tip="jobs-strategy"><i data-id="393" data-lucide="lightbulb" class="w-4 h-4"></i> Strategy Tips</button></div>
+</div>
+</section>
+
+<div data-id="394" class="section-divider"></div>
+
+<!-- SECTION 6: INTERVIEW -->
+<section data-id="395" id="interview" class="py-16 md:py-20 px-4 stripe-bg relative" data-section="interview">
+<div data-id="396" class="absolute inset-0 bg-navy-900/95"></div>
+<div data-id="397" class="relative z-10 max-w-6xl mx-auto">
+<div data-id="398" class="text-center mb-8">
+<p data-id="399" class="text-money-400 text-sm font-bold uppercase tracking-widest mb-2">Section 6</p>
+<h2 data-id="400" class="text-3xl md:text-5xl font-black gradient-text mb-3">TALK YOUR WAY TO THE BAG</h2>
+<p data-id="401" class="text-gray-400 text-lg">Flashcard Interview Prep — Tap to flip!</p>
+</div>
+<div data-id="402" class="flex flex-wrap gap-2 mb-6 justify-center" id="interview-tabs-e3"></div>
+<div data-id="403" id="interview-cards-f4" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+<div data-id="404" class="mt-10 bg-navy-800 rounded-2xl border border-gold-500/20 p-6">
+<h3 data-id="405" class="text-lg font-bold text-gold-500 mb-4 flex items-center gap-2"><i data-id="406" data-lucide="zap" class="w-5 h-5"></i> Interview Prep Mode</h3>
+<div data-id="407" class="grid md:grid-cols-2 gap-6">
+<div data-id="408">
+<p data-id="409" class="text-sm text-gray-400 mb-3">Get a random question and practice your answer with a timer!</p>
+<div data-id="410" class="flex gap-2 mb-4">
+<select data-id="411" id="prep-cat-g5" class="builder-input flex-1"><option data-id="412" value="universal">Universal</option><option data-id="413" value="fastfood">Fast Food</option><option data-id="414" value="retail">Retail</option><option data-id="415" value="childcare">Childcare</option><option data-id="416" value="tutoring">Tutoring</option><option data-id="417" value="office">Office</option></select>
+<select data-id="418" id="prep-timer-h6" class="builder-input w-24"><option data-id="419" value="30">30s</option><option data-id="420" value="60" selected>60s</option><option data-id="421" value="90">90s</option></select>
+</div>
+<button data-id="422" id="prep-start-i7" class="w-full py-3 rounded-xl bg-money-500 text-navy-900 font-bold text-sm flex items-center justify-center gap-2"><i data-id="423" data-lucide="play" class="w-4 h-4"></i> Random Question</button>
+<div data-id="424" id="prep-question-j8" class="mt-4 bg-navy-700 rounded-xl p-4 min-h-[80px] flex items-center justify-center text-center">
+<p data-id="425" class="text-gray-500 text-sm">Click above to get a question!</p>
+</div>
+<div data-id="426" id="prep-timer-display-k9" class="mt-3 text-center hidden">
+<div data-id="427" class="inline-flex items-center gap-2">
+<svg data-id="428" width="50" height="50" class="transform -rotate-90"><circle data-id="429" cx="25" cy="25" r="22" fill="none" stroke="#132A4E" stroke-width="4"/><circle data-id="430" id="timer-circle-l1" cx="25" cy="25" r="22" fill="none" stroke="#22C55E" stroke-width="4" class="timer-ring"/></svg>
+<span data-id="431" id="timer-text-m2" class="text-2xl font-black text-money-400 tabular-nums">60</span>
+</div>
+</div>
+</div>
+<div data-id="432">
+<h4 data-id="433" class="text-sm font-bold text-gold-400 mb-2">STAR Method</h4>
+<div data-id="434" class="space-y-2 text-xs text-gray-400">
+<div data-id="435" class="bg-navy-700 rounded-lg p-3"><strong data-id="436" class="text-royal-300">S</strong>ituation — Set the scene briefly</div>
+<div data-id="437" class="bg-navy-700 rounded-lg p-3"><strong data-id="438" class="text-royal-300">T</strong>ask — What you needed to do</div>
+<div data-id="439" class="bg-navy-700 rounded-lg p-3"><strong data-id="440" class="text-royal-300">A</strong>ction — What YOU specifically did</div>
+<div data-id="441" class="bg-navy-700 rounded-lg p-3"><strong data-id="442" class="text-royal-300">R</strong>esult — Positive outcome</div>
+</div>
+<h4 data-id="443" class="text-sm font-bold text-red-400 mt-4 mb-2">What NOT to Say</h4>
+<ul data-id="444" class="text-xs text-gray-400 space-y-1">
+<li data-id="445">"I don't know" — say "That's a great question, let me think..."</li>
+<li data-id="446">"I need money" — focus on growth and learning</li>
+<li data-id="447">"My last boss was terrible" — never badmouth</li>
+<li data-id="448">"I have no weaknesses" — show self-awareness</li>
+</ul>
+</div>
+</div>
+</div>
+<div data-id="449" class="mt-8 bg-gradient-to-br from-money-500/10 to-gold-500/10 border border-money-500/20 rounded-2xl p-6">
+<h3 data-id="450" class="text-lg font-bold text-gold-500 mb-3 flex items-center gap-2"><i data-id="451" data-lucide="flame" class="w-5 h-5"></i> Interview Power Moves</h3>
+<div data-id="452" class="grid sm:grid-cols-2 gap-2 text-sm text-gray-300">
+<div data-id="453" class="flex items-start gap-2"><i data-id="454" data-lucide="check" class="w-4 h-4 text-money-400 flex-shrink-0 mt-0.5"></i> Arrive 10-15 minutes early</div>
+<div data-id="455" class="flex items-start gap-2"><i data-id="456" data-lucide="check" class="w-4 h-4 text-money-400 flex-shrink-0 mt-0.5"></i> Bring resume copies in a folder</div>
+<div data-id="457" class="flex items-start gap-2"><i data-id="458" data-lucide="check" class="w-4 h-4 text-money-400 flex-shrink-0 mt-0.5"></i> Eye contact + firm handshake</div>
+<div data-id="459" class="flex items-start gap-2"><i data-id="460" data-lucide="check" class="w-4 h-4 text-money-400 flex-shrink-0 mt-0.5"></i> Say "Thank you for the opportunity"</div>
+<div data-id="461" class="flex items-start gap-2"><i data-id="462" data-lucide="check" class="w-4 h-4 text-money-400 flex-shrink-0 mt-0.5"></i> Send thank-you within 24 hours</div>
+<div data-id="463" class="flex items-start gap-2"><i data-id="464" data-lucide="check" class="w-4 h-4 text-money-400 flex-shrink-0 mt-0.5"></i> Phone on silent and PUT IT AWAY</div>
+</div>
+</div>
+</div>
+</section>
+
+<div data-id="465" class="section-divider"></div>
+
+<!-- SECTION 7: RIGHTS -->
+<section data-id="466" id="rights" class="py-16 md:py-20 px-4" data-section="rights">
+<div data-id="467" class="max-w-6xl mx-auto">
+<div data-id="468" class="text-center mb-8">
+<p data-id="469" class="text-money-400 text-sm font-bold uppercase tracking-widest mb-2">Section 7</p>
+<h2 data-id="470" class="text-3xl md:text-5xl font-black gradient-text mb-3">KNOW YOUR RIGHTS</h2>
+<p data-id="471" class="text-gray-400 text-lg">Laws Every Working Teen Must Know — Federal + California</p>
+</div>
+<div data-id="472" id="rights-15-n3" class="age-content age-15">
+<div data-id="473" class="grid md:grid-cols-2 lg:grid-cols-3 gap-4 mb-6">
+<div data-id="474" class="bg-navy-800 rounded-2xl border border-royal-500/20 p-5"><div data-id="475" class="flex items-center gap-2 mb-2"><i data-id="476" data-lucide="file-text" class="w-5 h-5 text-royal-400"></i><h4 data-id="477" class="font-bold text-white">Work Permit</h4></div><p data-id="478" class="text-sm text-gray-400"><strong data-id="479" class="text-gold-400">REQUIRED</strong> — Get from school. Expires 5 days after next school year starts.</p></div>
+<div data-id="480" class="bg-navy-800 rounded-2xl border border-royal-500/20 p-5"><div data-id="481" class="flex items-center gap-2 mb-2"><i data-id="482" data-lucide="clock" class="w-5 h-5 text-royal-400"></i><h4 data-id="483" class="font-bold text-white">Hours — School In</h4></div><ul data-id="484" class="text-sm text-gray-400 space-y-1"><li data-id="485">Max <strong data-id="486" class="text-white">3 hrs</strong>/school day</li><li data-id="487">Max <strong data-id="488" class="text-white">18 hrs</strong>/school week</li><li data-id="489">Between <strong data-id="490" class="text-white">7am-7pm</strong></li></ul></div>
+<div data-id="491" class="bg-navy-800 rounded-2xl border border-royal-500/20 p-5"><div data-id="492" class="flex items-center gap-2 mb-2"><i data-id="493" data-lucide="sun" class="w-5 h-5 text-gold-400"></i><h4 data-id="494" class="font-bold text-white">Hours — Summer</h4></div><ul data-id="495" class="text-sm text-gray-400 space-y-1"><li data-id="496">Max <strong data-id="497" class="text-white">8 hrs</strong>/day</li><li data-id="498">Max <strong data-id="499" class="text-white">40 hrs</strong>/week</li><li data-id="500">Extended to <strong data-id="501" class="text-white">9pm</strong> (Jun-Labor Day)</li></ul></div>
+<div data-id="502" class="bg-navy-800 rounded-2xl border border-red-500/20 p-5"><div data-id="503" class="flex items-center gap-2 mb-2"><i data-id="504" data-lucide="shield-alert" class="w-5 h-5 text-red-400"></i><h4 data-id="505" class="font-bold text-white">Restrictions</h4></div><ul data-id="506" class="text-sm text-gray-400 space-y-1"><li data-id="507">No manufacturing/construction</li><li data-id="508">No power-driven machinery</li><li data-id="509">No driving for work</li></ul></div>
+<div data-id="510" class="bg-navy-800 rounded-2xl border border-money-500/20 p-5"><div data-id="511" class="flex items-center gap-2 mb-2"><i data-id="512" data-lucide="dollar-sign" class="w-5 h-5 text-money-400"></i><h4 data-id="513" class="font-bold text-white">Minimum Wage</h4></div><p data-id="514" class="text-2xl font-black text-money-400">$16.90<span data-id="515" class="text-sm font-normal text-gray-500">/hr (CA 2026)</span></p><p data-id="516" class="text-xs text-gray-500 mt-1">Same as adults — no youth exception!</p></div>
+<div data-id="517" class="bg-navy-800 rounded-2xl border border-gold-500/20 p-5"><div data-id="518" class="flex items-center gap-2 mb-2"><i data-id="519" data-lucide="coffee" class="w-5 h-5 text-gold-400"></i><h4 data-id="520" class="font-bold text-white">Breaks</h4></div><ul data-id="521" class="text-sm text-gray-400 space-y-1"><li data-id="522">30-min meal break if 5+ hrs</li><li data-id="523">10-min rest per 4 hrs</li></ul></div>
+</div>
+</div>
+<div data-id="524" id="rights-17-o4" class="age-content age-17 hidden">
+<div data-id="525" class="grid md:grid-cols-2 lg:grid-cols-3 gap-4 mb-6">
+<div data-id="526" class="bg-navy-800 rounded-2xl border border-royal-500/20 p-5"><div data-id="527" class="flex items-center gap-2 mb-2"><i data-id="528" data-lucide="file-text" class="w-5 h-5 text-royal-400"></i><h4 data-id="529" class="font-bold text-white">Work Permit</h4></div><p data-id="530" class="text-sm text-gray-400">Still <strong data-id="531" class="text-gold-400">REQUIRED</strong> until 18 or HS graduation.</p></div>
+<div data-id="532" class="bg-navy-800 rounded-2xl border border-royal-500/20 p-5"><div data-id="533" class="flex items-center gap-2 mb-2"><i data-id="534" data-lucide="clock" class="w-5 h-5 text-royal-400"></i><h4 data-id="535" class="font-bold text-white">Hours — School In</h4></div><ul data-id="536" class="text-sm text-gray-400 space-y-1"><li data-id="537">Max <strong data-id="538" class="text-white">4 hrs</strong>/school day</li><li data-id="539">Up to <strong data-id="540" class="text-white">48 hrs</strong>/week</li><li data-id="541">Not before <strong data-id="542" class="text-white">5am</strong> or after <strong data-id="543" class="text-white">10pm</strong> on school nights</li></ul></div>
+<div data-id="544" class="bg-navy-800 rounded-2xl border border-money-500/20 p-5"><div data-id="545" class="flex items-center gap-2 mb-2"><i data-id="546" data-lucide="dollar-sign" class="w-5 h-5 text-money-400"></i><h4 data-id="547" class="font-bold text-white">Minimum Wage</h4></div><p data-id="548" class="text-2xl font-black text-money-400">$16.90<span data-id="549" class="text-sm font-normal text-gray-500">/hr</span></p><p data-id="550" class="text-xs text-gray-500 mt-1">Fast food chains (30+ locations): $20/hr</p></div>
+<div data-id="551" class="bg-navy-800 rounded-2xl border border-gold-500/20 p-5"><div data-id="552" class="flex items-center gap-2 mb-2"><i data-id="553" data-lucide="star" class="w-5 h-5 text-gold-400"></i><h4 data-id="554" class="font-bold text-white">At 18</h4></div><p data-id="555" class="text-sm text-gray-400">No restrictions on hours/times/jobs. No work permit needed.</p></div>
+<div data-id="556" class="bg-navy-800 rounded-2xl border border-gold-500/20 p-5"><div data-id="557" class="flex items-center gap-2 mb-2"><i data-id="558" data-lucide="coffee" class="w-5 h-5 text-gold-400"></i><h4 data-id="559" class="font-bold text-white">Breaks</h4></div><ul data-id="560" class="text-sm text-gray-400 space-y-1"><li data-id="561">30-min meal break if 5+ hrs</li><li data-id="562">10-min rest per 4 hrs</li></ul></div>
+<div data-id="563" class="bg-navy-800 rounded-2xl border border-royal-500/20 p-5"><div data-id="564" class="flex items-center gap-2 mb-2"><i data-id="565" data-lucide="sun" class="w-5 h-5 text-gold-400"></i><h4 data-id="566" class="font-bold text-white">Hours — Summer</h4></div><ul data-id="567" class="text-sm text-gray-400 space-y-1"><li data-id="568">Max <strong data-id="569" class="text-white">8 hrs</strong>/day</li><li data-id="570">Up to <strong data-id="571" class="text-white">48 hrs</strong>/week</li></ul></div>
+</div>
+</div>
+<div data-id="572" class="bg-gradient-to-br from-royal-500/10 to-money-500/10 border border-royal-500/20 rounded-2xl p-6 mb-6">
+<h3 data-id="573" class="text-lg font-bold text-white mb-3 flex items-center gap-2"><i data-id="574" data-lucide="shield-check" class="w-5 h-5 text-money-400"></i> YOUR RIGHTS (All Ages)</h3>
+<div data-id="575" class="grid sm:grid-cols-2 gap-2 text-sm text-gray-300">
+<div data-id="576" class="flex items-start gap-2"><i data-id="577" data-lucide="check" class="w-4 h-4 text-money-400 flex-shrink-0 mt-0.5"></i> Must be paid at least minimum wage</div>
+<div data-id="578" class="flex items-start gap-2"><i data-id="579" data-lucide="check" class="w-4 h-4 text-money-400 flex-shrink-0 mt-0.5"></i> Right to a safe workplace</div>
+<div data-id="580" class="flex items-start gap-2"><i data-id="581" data-lucide="check" class="w-4 h-4 text-money-400 flex-shrink-0 mt-0.5"></i> File complaints FREE and CONFIDENTIAL</div>
+<div data-id="582" class="flex items-start gap-2"><i data-id="583" data-lucide="check" class="w-4 h-4 text-money-400 flex-shrink-0 mt-0.5"></i> No retaliation for reporting</div>
+<div data-id="584" class="flex items-start gap-2"><i data-id="585" data-lucide="check" class="w-4 h-4 text-money-400 flex-shrink-0 mt-0.5"></i> All earned wages must be paid on time</div>
+<div data-id="586" class="flex items-start gap-2"><i data-id="587" data-lucide="check" class="w-4 h-4 text-money-400 flex-shrink-0 mt-0.5"></i> Breaks are REQUIRED by CA law</div>
+</div>
+</div>
+<div data-id="588" class="bg-red-500/10 border border-red-500/20 rounded-2xl p-6">
+<h3 data-id="589" class="text-lg font-bold text-red-400 mb-3 flex items-center gap-2"><i data-id="590" data-lucide="alert-triangle" class="w-5 h-5"></i> Red Flags</h3>
+<div data-id="591" class="grid sm:grid-cols-2 gap-2 text-sm text-gray-300">
+<div data-id="592" class="flex items-start gap-2"><i data-id="593" data-lucide="alert-circle" class="w-4 h-4 text-red-400 flex-shrink-0 mt-0.5"></i> Asked to work "off the clock"</div>
+<div data-id="594" class="flex items-start gap-2"><i data-id="595" data-lucide="alert-circle" class="w-4 h-4 text-red-400 flex-shrink-0 mt-0.5"></i> Not getting paid on time</div>
+<div data-id="596" class="flex items-start gap-2"><i data-id="597" data-lucide="alert-circle" class="w-4 h-4 text-red-400 flex-shrink-0 mt-0.5"></i> Dangerous tasks</div>
+<div data-id="598" class="flex items-start gap-2"><i data-id="599" data-lucide="alert-circle" class="w-4 h-4 text-red-400 flex-shrink-0 mt-0.5"></i> No breaks during long shifts</div>
+<div data-id="600" class="flex items-start gap-2"><i data-id="601" data-lucide="alert-circle" class="w-4 h-4 text-red-400 flex-shrink-0 mt-0.5"></i> Paid less than minimum wage</div>
+<div data-id="602" class="flex items-start gap-2"><i data-id="603" data-lucide="alert-circle" class="w-4 h-4 text-red-400 flex-shrink-0 mt-0.5"></i> Threatened for asking about rights</div>
+</div>
+<div data-id="604" class="mt-3 bg-navy-800 rounded-lg p-3"><p data-id="605" class="text-sm text-gray-300"><strong data-id="606" class="text-money-400">Report it:</strong> CA Labor Commissioner (DLSE) or U.S. Department of Labor — free, confidential, and protected.</p></div>
+</div>
+</div>
+</section>
+
+<div data-id="607" class="section-divider"></div>
+
+<!-- SECTION 8: RESOURCES -->
+<section data-id="608" id="resources" class="py-16 md:py-20 px-4 stripe-bg relative" data-section="resources">
+<div data-id="609" class="absolute inset-0 bg-navy-900/95"></div>
+<div data-id="610" class="relative z-10 max-w-6xl mx-auto">
+<div data-id="611" class="text-center mb-8">
+<p data-id="612" class="text-money-400 text-sm font-bold uppercase tracking-widest mb-2">Section 8</p>
+<h2 data-id="613" class="text-3xl md:text-5xl font-black gradient-text mb-3">LEVEL UP RESOURCES</h2>
+<p data-id="614" class="text-gray-400 text-lg">Essential Links for Your Career Journey</p>
+</div>
+<div data-id="615" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4" id="resources-grid-p5"></div>
+</div>
+</section>
+
+<div data-id="616" class="section-divider"></div>
+
+<!-- SECTION 9: CALCULATOR -->
+<section data-id="617" id="calculator" class="py-16 md:py-20 px-4" data-section="calculator">
+<div data-id="618" class="max-w-4xl mx-auto">
+<div data-id="619" class="text-center mb-8">
+<p data-id="620" class="text-money-400 text-sm font-bold uppercase tracking-widest mb-2">Section 9</p>
+<h2 data-id="621" class="text-3xl md:text-5xl font-black gradient-text mb-3">COUNT YOUR COINS</h2>
+<p data-id="622" class="text-gray-400 text-lg">Hours & Pay Calculator</p>
+</div>
+<div data-id="623" class="bg-navy-800 rounded-2xl border border-money-500/20 p-6">
+<div data-id="624" class="grid md:grid-cols-2 gap-8">
+<div data-id="625" class="space-y-5">
+<div data-id="626"><label data-id="627" class="block text-sm font-semibold text-gray-300 mb-2">Hourly Rate</label><div data-id="628" class="relative"><span data-id="629" class="absolute left-4 top-1/2 -translate-y-1/2 text-money-400 font-bold">$</span><input data-id="630" type="number" id="calc-rate-cd56" value="16.90" step="0.10" min="0" class="w-full bg-navy-700 border border-navy-600 rounded-xl pl-8 pr-4 py-3 text-white text-lg font-bold focus:ring-2 focus:ring-money-500 outline-none" /></div></div>
+<div data-id="631"><label data-id="632" class="block text-sm font-semibold text-gray-300 mb-2">Hours Per Week</label><input data-id="633" type="number" id="calc-hours-ef78" value="15" step="1" min="0" max="48" class="w-full bg-navy-700 border border-navy-600 rounded-xl px-4 py-3 text-white text-lg font-bold focus:ring-2 focus:ring-money-500 outline-none" /></div>
+<div data-id="634" id="calc-warning-kl34" class="wage-warning items-center gap-2 bg-red-500/20 border border-red-500/30 rounded-xl p-3"><i data-id="635" data-lucide="alert-triangle" class="w-4 h-4 text-red-400 flex-shrink-0"></i><p data-id="636" class="text-sm text-red-300" id="calc-warning-text-mn56"></p></div>
+</div>
+<div data-id="637" class="space-y-4">
+<h4 data-id="638" class="text-lg font-bold text-gold-500 flex items-center gap-2"><i data-id="639" data-lucide="trending-up" class="w-5 h-5"></i> Your Earnings</h4>
+<div data-id="640" class="bg-navy-700 rounded-xl p-4 space-y-3">
+<div data-id="641" class="flex justify-between items-center"><span data-id="642" class="text-gray-400 text-sm">Weekly Gross</span><span data-id="643" id="calc-weekly-gross-op78" class="text-xl font-black text-money-400">$253.50</span></div>
+<div data-id="644" class="flex justify-between items-center"><span data-id="645" class="text-gray-400 text-sm">Est. Taxes (~15%)</span><span data-id="646" id="calc-taxes-qr90" class="text-lg font-bold text-red-400">-$38.03</span></div>
+<div data-id="647" class="h-px bg-navy-600"></div>
+<div data-id="648" class="flex justify-between items-center"><span data-id="649" class="text-gray-300 text-sm font-semibold">Weekly Take-Home</span><span data-id="650" id="calc-weekly-net-st12" class="text-2xl font-black text-gold-500">$215.48</span></div>
+</div>
+<div data-id="651" class="grid grid-cols-2 gap-3">
+<div data-id="652" class="bg-navy-700 rounded-xl p-3 text-center"><p data-id="653" class="text-xs text-gray-500 mb-1">Monthly</p><p data-id="654" id="calc-monthly-uv34" class="text-lg font-black text-money-400">$861.90</p></div>
+<div data-id="655" class="bg-navy-700 rounded-xl p-3 text-center"><p data-id="656" class="text-xs text-gray-500 mb-1">Yearly</p><p data-id="657" id="calc-yearly-wx56" class="text-lg font-black text-gold-500">$11,204.70</p></div>
+</div>
+<div data-id="658" class="bg-navy-700 rounded-xl p-3"><p data-id="659" class="text-xs text-gray-500 mb-2">Your weekly stack</p><div data-id="660" id="bills-visual-yz78" class="flex flex-wrap gap-1"></div></div>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<div data-id="661" class="section-divider"></div>
+
+<!-- SECTION 10: WHAT TO EXPECT -->
+<section data-id="662" id="expect" class="py-16 md:py-20 px-4 stripe-bg relative" data-section="expect">
+<div data-id="663" class="absolute inset-0 bg-navy-900/95"></div>
+<div data-id="664" class="relative z-10 max-w-5xl mx-auto">
+<div data-id="665" class="text-center mb-10">
+<p data-id="666" class="text-money-400 text-sm font-bold uppercase tracking-widest mb-2">Section 10</p>
+<h2 data-id="667" class="text-3xl md:text-5xl font-black gradient-text mb-3">WHAT TO EXPECT WHEN...</h2>
+<p data-id="668" class="text-gray-400 text-lg">Real-Life Milestones — No Cap, Just Facts &#x1F52E;</p>
+<p data-id="669" class="text-xs text-gray-600 mt-2">Tap any card to expand the full guide</p>
+</div>
+
+<!-- Filter Tabs -->
+<div data-id="670" class="flex flex-wrap gap-2 mb-8 justify-center" id="expect-filter-tabs">
+<button data-id="671" class="expect-filter-btn px-4 py-2 rounded-full text-xs font-bold bg-money-500 text-navy-900" data-ecat="all">All Guides</button>
+<button data-id="672" class="expect-filter-btn px-4 py-2 rounded-full text-xs font-bold bg-navy-700 text-gray-400" data-ecat="driving">Driving</button>
+<button data-id="673" class="expect-filter-btn px-4 py-2 rounded-full text-xs font-bold bg-navy-700 text-gray-400" data-ecat="work">Work</button>
+<button data-id="674" class="expect-filter-btn px-4 py-2 rounded-full text-xs font-bold bg-navy-700 text-gray-400" data-ecat="money">Money</button>
+<button data-id="675" class="expect-filter-btn px-4 py-2 rounded-full text-xs font-bold bg-navy-700 text-gray-400" data-ecat="adulting">Adulting</button>
+</div>
+
+<div data-id="676" class="space-y-4" id="expect-cards-container"></div>
+
+<div data-id="677" class="mt-8 text-center">
+<button data-id="678" class="strategy-tip-btn px-5 py-2.5 rounded-xl bg-gold-500/10 border border-gold-500/30 text-gold-400 text-sm font-bold hover:bg-gold-500/20 transition inline-flex items-center gap-2" data-tip="expect-strategy"><i data-id="679" data-lucide="lightbulb" class="w-4 h-4"></i> Life Strategy Tips</button>
+</div>
+</div>
+</section>
+
+<div data-id="680" class="section-divider"></div>
+
+<!-- SECTION 11: READINESS QUIZ -->
+<section data-id="681" id="quiz" class="py-16 md:py-20 px-4 relative" data-section="quiz">
+<div data-id="682" class="max-w-3xl mx-auto">
+<div data-id="683" class="text-center mb-8">
+<p data-id="684" class="text-money-400 text-sm font-bold uppercase tracking-widest mb-2">Section 11</p>
+<h2 data-id="685" class="text-3xl md:text-5xl font-black gradient-text mb-3">ARE YOU INTERVIEW READY?</h2>
+<p data-id="686" class="text-gray-400 text-lg">Quick Self-Assessment</p>
+</div>
+<div data-id="687" class="bg-navy-800 rounded-2xl border border-money-500/20 p-6" id="quiz-container-q6"></div>
+</div>
+</section>
+
+</main>
+
+<footer data-id="688" class="bg-navy-800 border-t border-navy-700 py-10 px-4">
+<div data-id="689" class="max-w-4xl mx-auto text-center space-y-3">
+<p data-id="690" class="text-2xl font-black text-gold-500" style="font-family:'Space Grotesk',sans-serif;">ELEVATE</p>
+<p data-id="691" class="text-sm text-gray-400">Stack Your Future, Brick by Brick</p>
+<div data-id="692" class="h-px bg-navy-700 max-w-xs mx-auto"></div>
+<p data-id="693" class="text-xs text-gray-600">Made by Copilot</p>
+</div>
+</footer>
+
+<script>
+// ===== LOADER =====
+setTimeout(()=>{const lo=document.getElementById('loader-overlay-ab12');lo.classList.add('fade-out');setTimeout(()=>lo.style.display='none',600)},1800);
+
+// ===== LUCIDE =====
+lucide.createIcons();
+
+// ===== MOBILE MENU =====
+document.getElementById('mobile-menu-btn-kl12').addEventListener('click',()=>document.getElementById('mobile-menu-mn34').classList.remove('hidden'));
+document.getElementById('mobile-menu-close-op56').addEventListener('click',()=>document.getElementById('mobile-menu-mn34').classList.add('hidden'));
+document.querySelectorAll('.mobile-nav-link').forEach(l=>l.addEventListener('click',()=>document.getElementById('mobile-menu-mn34').classList.add('hidden')));
+
+// ===== SCROLL =====
+window.addEventListener('scroll',()=>{
+  const h=document.documentElement.scrollHeight-window.innerHeight;
+  document.getElementById('scroll-progress-uv12').style.width=(h>0?(window.scrollY/h)*100:0)+'%';
+  document.getElementById('main-nav-ef56').classList.toggle('nav-scrolled',window.scrollY>50);
+});
+
+// ===== AGE TOGGLE =====
+let currentAge='15';
+function setAge(age){
+  currentAge=age;
+  [document.getElementById('age-15-btn-gh78'),document.getElementById('age-15-btn-mob-qr78')].forEach(b=>{b.classList.toggle('active-age',age==='15');b.classList.toggle('text-gray-400',age!=='15')});
+  [document.getElementById('age-17-btn-ij90'),document.getElementById('age-17-btn-mob-st90')].forEach(b=>{b.classList.toggle('active-age',age==='17');b.classList.toggle('text-gray-400',age!=='17')});
+  document.querySelectorAll('.age-15').forEach(el=>el.classList.toggle('hidden',age!=='15'));
+  document.querySelectorAll('.age-17').forEach(el=>el.classList.toggle('hidden',age!=='17'));
+  renderJobs();calcUpdate();
+}
+['age-15-btn-gh78','age-15-btn-mob-qr78'].forEach(id=>document.getElementById(id).addEventListener('click',()=>setAge('15')));
+['age-17-btn-ij90','age-17-btn-mob-st90'].forEach(id=>document.getElementById(id).addEventListener('click',()=>setAge('17')));
+
+// ===== GENERIC ACCORDION =====
+function setupAccordions(){
+  document.querySelectorAll('.accordion-btn').forEach(btn=>{
+    btn.addEventListener('click',()=>{
+      const content=btn.nextElementSibling;
+      if(!content) return;
+      const icon=btn.querySelector('.accordion-icon');
+      const isOpen=content.classList.contains('open');
+      content.classList.toggle('open',!isOpen);
+      if(icon) icon.style.transform=isOpen?'':'rotate(180deg)';
+    });
+  });
+}
+
+// ===== BLUEPRINT =====
+const needItems=[
+  {t:'Work Permit (required in CA for minors under 18)',d:'Get from your school office. Need SSN, job offer, and parent signature. Expires 5 days after next school year begins.'},
+  {t:'Social Security Number or ITIN',d:'Required for tax purposes. If you don\'t have SSN, an ITIN works. Ask a parent/guardian for help.'},
+  {t:'Valid ID (school ID, state ID, or passport)',d:'Any government or school-issued ID works. School ID + birth certificate satisfies I-9 requirements.'},
+  {t:'Parent/Guardian consent form (signed)',d:'Most employers and work permit applications require a parent signature.'},
+  {t:'Resume (even a basic one)',d:'You don\'t need a fancy resume — just the basics. Use the Resume Builder in Section 4!'},
+  {t:'Professional references',d:'Teachers, coaches, mentors. Always ASK before listing someone as a reference!'},
+  {t:'Appropriate interview attire',d:'Clean and neat is the goal. Dress one level above what employees wear.'},
+  {t:'Reliable transportation plan',d:'Bus, bike, ride from parents, carpool — have a plan to get to work reliably.'},
+  {t:'Clear availability schedule',d:'Know your school hours and extracurriculars. Be honest and specific.'},
+  {t:'Emergency contact info',d:'Have your parent/guardian phone number memorized or written down.'},
+  {t:'Direct deposit setup',d:'Most employers prefer direct deposit. Ask a parent to help set up a student checking account — many are free!'},
+  {t:'Understanding of labor laws',d:'Know your rights! Check the Know Your Rights section.'},
+];
+const dontNeedItems=[
+  {t:'Years of experience',d:'Entry-level means ENTRY level. Your willingness to learn matters more than experience.'},
+  {t:'A college degree or GED',d:'You\'re still in high school — that\'s expected. Most teen jobs only require school enrollment.'},
+  {t:'Your own car',d:'Buses, bikes, carpools, and rides from family all count.'},
+  {t:'Expensive professional clothes',d:'Clean and neat is enough. Thrift stores have great options!'},
+  {t:'A perfect GPA',d:'Staying in school IS required for a work permit. Decent grades show responsibility.'},
+  {t:'To know your exact career path',d:'You\'re exploring! Every job teaches you something about what you like.'},
+  {t:'Previous formal employment',d:'Everyone starts somewhere. Volunteer work and school projects count.'},
+  {t:'Professional headshots',d:'Don\'t put a photo on your resume — not standard in the U.S.'},
+  {t:'A LinkedIn profile (yet)',d:'Focus on building skills first — LinkedIn can come later.'},
+  {t:'To be 18 — many jobs hire at 14-15!',d:'Fast food, retail, recreation centers, tutoring — many start at 14 or 15 with a work permit.'},
+];
+function buildAccordionList(container,items,iconColor,icon){
+  const el=document.getElementById(container);
+  el.innerHTML=items.map((item,i)=>`
+  <div class="accordion-item ${i<items.length-1?'border-b border-navy-700':''}">
+    <button class="accordion-btn w-full flex items-center justify-between px-3 py-2.5 text-left hover:bg-navy-700/50 rounded-lg transition">
+      <span class="flex items-center gap-2 text-sm font-medium"><span class="${iconColor}">${icon}</span> ${item.t}</span>
+      <i data-lucide="chevron-down" class="w-4 h-4 text-gray-500 accordion-icon transition-transform flex-shrink-0"></i>
+    </button>
+    <div class="accordion-content px-3 pb-3"><p class="text-sm text-gray-400 pl-6">${item.d}</p></div>
+  </div>`).join('');
+}
+buildAccordionList('need-list-a1',needItems,'text-money-400','&#x2714;');
+buildAccordionList('dont-need-list-b2',dontNeedItems,'text-red-400','&#x2716;');
+
+// ===== PORTFOLIO =====
+const portfolioSteps=['Cover Page','Personal Statement','Skills Inventory','Education & Training','Experience Section','Achievements & Awards','Letters of Recommendation','Work Samples','Community Service Log','Certifications & Training'];
+const portfolioEl=document.getElementById('portfolio-steps-c3');
+portfolioSteps.forEach((s,i)=>{
+  portfolioEl.innerHTML+=`<div class="ml-12 md:ml-16 bg-navy-800 rounded-xl border border-navy-700 card-hover">
+    <button class="accordion-btn w-full flex items-center gap-3 px-4 py-3 text-left">
+      <span class="flex-shrink-0 w-8 h-8 rounded-lg bg-gold-500/20 flex items-center justify-center text-gold-500 font-black text-sm">${i+1}</span>
+      <span class="font-bold text-white text-sm flex-1">${s}</span>
+      <i data-lucide="chevron-down" class="w-4 h-4 text-gray-500 accordion-icon transition-transform flex-shrink-0"></i>
+    </button>
+    <div class="accordion-content px-4 pb-3"><p class="text-sm text-gray-400 ml-11">Include this in your portfolio binder or Google Drive folder. Keep it updated every semester.</p></div>
+  </div>`;
+});
+const checklistEl=document.getElementById('portfolio-checklist-d4');
+portfolioSteps.forEach((s,i)=>{
+  checklistEl.innerHTML+=`<label class="checklist-item flex items-center gap-3 px-3 py-2.5 bg-navy-700/50 rounded-lg cursor-pointer hover:bg-navy-700 transition">
+    <input type="checkbox" class="portfolio-check hidden" data-idx="${i}" />
+    <div class="check-box w-5 h-5 rounded-md border-2 border-gray-600 flex items-center justify-center transition flex-shrink-0"><i data-lucide="check" class="w-3 h-3 text-navy-900 opacity-0 check-icon"></i></div>
+    <span class="text-sm">${s}</span></label>`;
+});
+function updatePortfolioProgress(){
+  const checks=document.querySelectorAll('.portfolio-check');
+  let c=0;checks.forEach(cb=>{if(cb.checked)c++});
+  document.getElementById('portfolio-progress-ef12').style.width=Math.round((c/checks.length)*100)+'%';
+}
+document.querySelectorAll('.portfolio-check').forEach(cb=>{
+  cb.addEventListener('change',()=>{
+    const item=cb.closest('.checklist-item');
+    item.classList.toggle('checked',cb.checked);
+    item.querySelector('.check-icon').style.opacity=cb.checked?'1':'0';
+    updatePortfolioProgress();
+  });
+});
+
+// ===== SKILLS =====
+const allSkills={
+social:[
+  {a:'Running a fan account',s:'Community Management, Content Curation',r:'"Managed an online community, curating content and engaging audience of [X] followers"'},
+  {a:'Going viral on TikTok',s:'Trend Analysis, Marketing, Content Strategy',r:'"Analyzed trends and created content strategies resulting in significant audience growth"'},
+  {a:'Building a following',s:'Brand Development, Consistency, Engagement',r:'"Developed a personal brand through consistent content and audience engagement"'},
+  {a:'Editing photos/videos',s:'Graphic Design, Video Production',r:'"Produced and edited visual content using industry-standard tools"'},
+  {a:'Starting a YouTube channel',s:'Public Speaking, Scripting, Editing',r:'"Created original video content, developing scripting and production skills"'},
+  {a:'Managing a group chat',s:'Communication, Conflict Resolution',r:'"Coordinated group communication across [X] members"'},
+  {a:'Writing captions/tweets',s:'Copywriting, Brand Voice',r:'"Crafted engaging copy tailored to specific audiences"'},
+  {a:'Running a Discord server',s:'Administration, Moderation',r:'"Administered online community, moderating discussions and enforcing guidelines"'},
+  {a:'Selling on Depop/Mercari',s:'E-commerce, Customer Service, Negotiation',r:'"Managed e-commerce operations including pricing, customer relations, and shipping"'},
+],
+gaming:[
+  {a:'Leading a gaming squad',s:'Leadership, Strategy, Decision-Making',r:'"Led a team of [X] members, coordinating strategy and making decisions under pressure"'},
+  {a:'Streaming on Twitch',s:'Broadcasting, Audience Engagement, Multitasking',r:'"Managed live broadcasts while engaging audience and monitoring multiple inputs"'},
+  {a:'Building in Minecraft/Roblox',s:'Spatial Design, Project Planning, Creativity',r:'"Designed and built complex projects requiring planning and creative problem-solving"'},
+  {a:'Coding mods or games',s:'Programming, Logic, Debugging',r:'"Developed software modifications using programming and debugging skills"'},
+  {a:'Troubleshooting tech for family',s:'IT Support, Patience, Problem-Solving',r:'"Provided technical support and troubleshooting for household devices"'},
+  {a:'Setting up Wi-Fi/Smart Home',s:'Technical Installation, Troubleshooting',r:'"Installed and configured network and smart home systems"'},
+],
+home:[
+  {a:'Cooking meals for family',s:'Food Preparation, Time Management, Safety',r:'"Prepared meals following recipes and food safety protocols for [X] family members"'},
+  {a:'Babysitting siblings',s:'Childcare, Emergency Response, Responsibility',r:'"Supervised children ages [X-X], ensuring safety and providing engaging activities"'},
+  {a:'Translating for parents',s:'Bilingual Communication, Cultural Mediation',r:'"Provided interpretation and translation services in professional and personal settings"'},
+  {a:'Managing household chores',s:'Task Prioritization, Self-Discipline',r:'"Maintained organized household through consistent task management"'},
+  {a:'Helping with family business',s:'Business Operations, Customer Service',r:'"Assisted in daily business operations including customer interactions and inventory"'},
+  {a:'Grocery shopping on a budget',s:'Budgeting, Price Comparison, Decision-Making',r:'"Managed household grocery budget, comparing prices and making cost-effective decisions"'},
+  {a:'Caring for elderly family members',s:'Empathy, Caregiver Skills',r:'"Provided compassionate care and assistance to elderly family members"'},
+],
+school:[
+  {a:'Group projects',s:'Collaboration, Deadline Management, Delegation',r:'"Collaborated with teams to complete research projects on schedule"'},
+  {a:'Student government',s:'Leadership, Public Speaking, Event Planning',r:'"Served in student government, organizing events and advocating for students"'},
+  {a:'Sports teams',s:'Discipline, Teamwork, Goal-Setting',r:'"Participated in competitive athletics requiring discipline and collaboration"'},
+  {a:'Debate club',s:'Argumentation, Research, Quick Thinking',r:'"Competed in debates, developing research and persuasive speaking skills"'},
+  {a:'School newspaper/yearbook',s:'Writing, Editing, Layout Design',r:'"Contributed written and visual content for school publications"'},
+  {a:'Peer tutoring',s:'Teaching, Patience, Subject Mastery',r:'"Provided peer tutoring, improving student understanding in [subject]"'},
+  {a:'Theater/Music',s:'Performance, Memorization, Collaboration',r:'"Performed in school productions, developing stage presence and teamwork"'},
+  {a:'Church/Faith activities',s:'Community Service, Event Coordination',r:'"Coordinated events and contributed [X] hours of community service"'},
+],
+t2t:[
+  {a:'Attended workshops',s:'Active Listening, Note-Taking, Following Instructions',r:'"Completed professional development workshops, demonstrating commitment to learning"'},
+  {a:'Completed a portfolio',s:'Organization, Self-Assessment, Documentation',r:'"Compiled a professional portfolio showcasing skills and achievements"'},
+  {a:'Practiced mock interviews',s:'Professional Communication, Confidence',r:'"Participated in interview preparation training, developing professional communication"'},
+  {a:'Did a job shadow',s:'Workplace Observation, Professional Etiquette',r:'"Completed job shadow experience, observing industry practices firsthand"'},
+  {a:'Worked on a team project',s:'Collaboration, Compromise, Shared Accountability',r:'"Contributed to team projects with shared goals and accountability"'},
+  {a:'Gave a presentation',s:'Public Speaking, Slide Design',r:'"Delivered presentations to groups, creating visual aids and engaging audiences"'},
+  {a:'Created a resume',s:'Self-Marketing, Written Communication',r:'"Developed professional resume highlighting transferable skills and experience"'},
+  {a:'Set professional goals',s:'Goal-Setting, Self-Reflection, Planning',r:'"Established and tracked SMART career goals through self-assessment"'},
+  {a:'Learned workplace safety',s:'OSHA Awareness, Hazard Identification',r:'"Completed workplace safety training including hazard identification"'},
+  {a:'Earned a certification',s:'Commitment, Specialized Knowledge',r:'"Achieved professional certification demonstrating specialized competency"'},
+  {a:'Financial literacy workshop',s:'Budgeting, Banking, Understanding Taxes',r:'"Completed financial literacy training in budgeting, saving, and tax basics"'},
+  {a:'Conflict resolution training',s:'Mediation, Emotional Intelligence',r:'"Trained in conflict resolution and de-escalation techniques"'},
+]
+};
+let currentSkillCat='social';
+function renderSkills(){
+  const grid=document.getElementById('skills-grid-kl78');
+  grid.innerHTML='';
+  allSkills[currentSkillCat].forEach((s,i)=>{
+    const card=document.createElement('div');
+    card.className='perspective-1000 cursor-pointer min-h-[180px]';
+    card.innerHTML=`<div class="flip-inner transform-style-3d relative w-full h-full min-h-[180px]">
+      <div class="absolute inset-0 backface-hidden bg-navy-800 border border-navy-700 rounded-xl p-4 flex flex-col items-center justify-center text-center">
+        <p class="text-sm font-bold text-white mb-1">${s.a}</p>
+        <p class="text-xs text-gray-500 mt-2">Tap to flip</p>
+      </div>
+      <div class="absolute inset-0 backface-hidden rotate-y-180 bg-gradient-to-br from-money-500/10 to-royal-500/10 border border-money-500/30 rounded-xl p-4 flex flex-col justify-center text-center">
+        <p class="text-money-400 font-bold text-xs mb-2">${s.s}</p>
+        <p class="text-xs text-gray-300 italic">${s.r}</p>
+      </div>
+    </div>`;
+    grid.appendChild(card);
+    card.addEventListener('click',()=>card.classList.toggle('flipped'));
+  });
+}
+renderSkills();
+document.querySelectorAll('.skills-cat-btn').forEach(btn=>{
+  btn.addEventListener('click',()=>{
+    document.querySelectorAll('.skills-cat-btn').forEach(b=>{b.classList.remove('bg-money-500','text-navy-900');b.classList.add('bg-navy-700','text-gray-400')});
+    btn.classList.remove('bg-navy-700','text-gray-400');btn.classList.add('bg-money-500','text-navy-900');
+    currentSkillCat=btn.dataset.cat;renderSkills();
+  });
+});
+
+// ===== RESUME BUILDER =====
+const hardSkillsList=['Microsoft Office','Google Suite','Social Media Management','Cash Handling','Food Safety','CPR Certified','Data Entry','Typing','Inventory Management'];
+const softSkillsList=['Communication','Teamwork','Time Management','Leadership','Customer Service','Problem-Solving','Adaptability','Organization','Attention to Detail'];
+const selectedHard=new Set(),selectedSoft=new Set();
+function renderChips(containerId,skills,selectedSet){
+  const el=document.getElementById(containerId);
+  el.innerHTML=skills.map(s=>`<span class="skill-chip ${selectedSet.has(s)?'selected':''}" data-skill="${s}">${s}</span>`).join('');
+  el.querySelectorAll('.skill-chip').forEach(chip=>{
+    chip.addEventListener('click',()=>{
+      const sk=chip.dataset.skill;
+      if(selectedSet.has(sk)) selectedSet.delete(sk); else selectedSet.add(sk);
+      chip.classList.toggle('selected');updateResumePreview();
+    });
+  });
+}
+renderChips('hard-skills-chips-u3',hardSkillsList,selectedHard);
+renderChips('soft-skills-chips-v4',softSkillsList,selectedSoft);
+
+const actionVerbs=['Assisted','Coordinated','Created','Delivered','Managed','Organized','Led','Trained','Supported','Maintained','Operated','Prepared','Processed','Resolved','Supervised','Developed','Implemented','Facilitated','Communicated','Collaborated','Monitored','Achieved'];
+let expCount=0,volCount=0;
+function addExpEntry(){
+  expCount++;const id=expCount;
+  const el=document.getElementById('exp-entries-x6');
+  const div=document.createElement('div');div.className='bg-navy-700/50 rounded-lg p-3 space-y-2';div.id='exp-'+id;
+  div.innerHTML=`<div class="flex justify-between items-center"><span class="text-xs font-bold text-gray-400">Experience #${id}</span><button class="del-exp text-red-400 text-xs" data-id="${id}">Remove</button></div>
+  <div class="grid grid-cols-2 gap-2"><input class="builder-input exp-title" placeholder="Job Title" /><input class="builder-input exp-org" placeholder="Organization" /></div>
+  <div class="grid grid-cols-2 gap-2"><input class="builder-input exp-start" placeholder="Start (e.g. Sep 2025)" /><input class="builder-input exp-end" placeholder="End (e.g. Present)" /></div>
+  <div class="space-y-1">
+  <div class="flex gap-1"><select class="builder-input w-28 flex-shrink-0 exp-verb">${actionVerbs.map(v=>'<option>'+v+'</option>').join('')}</select><input class="builder-input flex-1 exp-bullet" placeholder="what you did..." /></div>
+  <div class="flex gap-1"><select class="builder-input w-28 flex-shrink-0 exp-verb">${actionVerbs.map(v=>'<option>'+v+'</option>').join('')}</select><input class="builder-input flex-1 exp-bullet" placeholder="another accomplishment..." /></div>
+  </div>`;
+  el.appendChild(div);
+  div.querySelector('.del-exp').addEventListener('click',()=>{div.remove();updateResumePreview()});
+  div.querySelectorAll('input,select').forEach(inp=>inp.addEventListener('input',updateResumePreview));
+  lucide.createIcons();updateResumePreview();
+}
+function addVolEntry(){
+  volCount++;const id=volCount;
+  const el=document.getElementById('vol-entries-z8');
+  const div=document.createElement('div');div.className='bg-navy-700/50 rounded-lg p-3 space-y-2';div.id='vol-'+id;
+  div.innerHTML=`<div class="flex justify-between items-center"><span class="text-xs font-bold text-gray-400">Volunteer #${id}</span><button class="del-vol text-red-400 text-xs" data-id="${id}">Remove</button></div>
+  <div class="grid grid-cols-2 gap-2"><input class="builder-input vol-title" placeholder="Role" /><input class="builder-input vol-org" placeholder="Organization" /></div>
+  <div class="grid grid-cols-3 gap-2"><input class="builder-input vol-start" placeholder="Start" /><input class="builder-input vol-end" placeholder="End" /><input class="builder-input vol-hours" placeholder="Hours" /></div>
+  <input class="builder-input vol-desc" placeholder="What you did and the impact you made..." />`;
+  el.appendChild(div);
+  div.querySelector('.del-vol').addEventListener('click',()=>{div.remove();updateResumePreview()});
+  div.querySelectorAll('input').forEach(inp=>inp.addEventListener('input',updateResumePreview));
+  updateResumePreview();
+}
+document.getElementById('add-exp-btn-y7').addEventListener('click',addExpEntry);
+document.getElementById('add-vol-btn-a9').addEventListener('click',addVolEntry);
+
+document.getElementById('r-jobtype-n5').addEventListener('change',function(){
+  const jt=this.value;if(!jt)return;
+  document.getElementById('r-objective-o6').value=`Motivated student seeking a ${jt} position to apply my skills and abilities while gaining professional experience.`;
+  updateResumePreview();
+});
+
+function updateResumePreview(){
+  const g=id=>document.getElementById(id)?.value||'';
+  const name=g('r-name-j1')||'Your Name';
+  const contact=[g('r-phone-k2'),g('r-email-l3'),g('r-city-m4')].filter(Boolean).join(' · ')||'Phone · Email · City, State';
+  const obj=g('r-objective-o6');
+  const school=g('r-school-p7');const schoolCity=g('r-schoolcity-q8');const grad=g('r-grad-r9');
+  const gpaShow=document.getElementById('r-gpa-show-t2')?.checked;const gpa=gpaShow?g('r-gpa-s1'):'';
+  const allSkillsArr=[...selectedHard,...selectedSoft];
+  const custom=g('r-custom-skills-w5');if(custom)allSkillsArr.push(...custom.split(',').map(s=>s.trim()).filter(Boolean));
+  let expHTML='';
+  document.querySelectorAll('#exp-entries-x6 > div').forEach(div=>{
+    const title=div.querySelector('.exp-title')?.value;const org=div.querySelector('.exp-org')?.value;
+    const start=div.querySelector('.exp-start')?.value;const end=div.querySelector('.exp-end')?.value;
+    const bullets=[];
+    div.querySelectorAll('.exp-bullet').forEach((b,i)=>{
+      const verb=div.querySelectorAll('.exp-verb')[i]?.value||'';
+      if(b.value) bullets.push(verb+' '+b.value);
+    });
+    if(title||org) expHTML+=`<p style="font-size:10px;color:#334155;margin-top:4px"><strong>${title||''}</strong>${org?' | '+org:''}${start?' | '+start:''}${end?' – '+end:''}</p>${bullets.length?'<ul style="padding-left:14px;margin:2px 0">'+bullets.map(b=>'<li style="font-size:10px;color:#475569">'+b+'</li>').join('')+'</ul>':''}`;
+  });
+  let volHTML='';
+  document.querySelectorAll('#vol-entries-z8 > div').forEach(div=>{
+    const title=div.querySelector('.vol-title')?.value;const org=div.querySelector('.vol-org')?.value;
+    const hrs=div.querySelector('.vol-hours')?.value;const desc=div.querySelector('.vol-desc')?.value;
+    if(title||org) volHTML+=`<p style="font-size:10px;color:#334155;margin-top:4px"><strong>${title||''}</strong>${org?' | '+org:''}${hrs?' | '+hrs+' hours':''}</p>${desc?'<p style="font-size:10px;color:#475569;margin:2px 0">'+desc+'</p>':''}`;
+  });
+  const awards=g('r-awards-b1');
+  document.getElementById('resume-preview-e4').innerHTML=`
+    <h3>${name}</h3><p class="contact-line">${contact}</p>
+    ${obj?'<div class="section-title">Objective</div><p>'+obj+'</p>':''}
+    ${school?'<div class="section-title">Education</div><p><strong>'+school+'</strong>'+(schoolCity?' — '+schoolCity:'')+(grad?'<br/>Expected Graduation: '+grad:'')+(gpa?' · GPA: '+gpa:'')+'</p>':''}
+    ${allSkillsArr.length?'<div class="section-title">Skills</div><p>'+allSkillsArr.join(' · ')+'</p>':''}
+    ${expHTML?'<div class="section-title">Experience</div>'+expHTML:''}
+    ${volHTML?'<div class="section-title">Volunteer / Community Service</div>'+volHTML:''}
+    ${awards?'<div class="section-title">Awards & Activities</div><p>'+awards+'</p>':''}
+    <div class="section-title">References</div><p style="font-style:italic">Available upon request</p>`;
+}
+updateResumePreview();
+['r-name-j1','r-phone-k2','r-email-l3','r-city-m4','r-objective-o6','r-school-p7','r-schoolcity-q8','r-grad-r9','r-gpa-s1','r-custom-skills-w5','r-awards-b1'].forEach(id=>{
+  document.getElementById(id)?.addEventListener('input',updateResumePreview);
+});
+document.getElementById('r-gpa-show-t2')?.addEventListener('change',updateResumePreview);
+document.getElementById('print-resume-c2').addEventListener('click',()=>window.print());
+document.getElementById('copy-resume-d3').addEventListener('click',()=>{
+  const text=document.getElementById('resume-preview-e4').innerText;
+  navigator.clipboard.writeText(text).then(()=>{
+    const btn=document.getElementById('copy-resume-d3');btn.textContent='Copied!';setTimeout(()=>btn.innerHTML='<i data-lucide="copy" class="w-4 h-4"></i> Copy Text',2000);
+  });
+});
+
+// ===== COVER LETTER =====
+function updateCoverPreview(){
+  const g=id=>document.getElementById(id)?.value||'';
+  const name=g('cl-name-g6')||'Your Name';
+  const phone=g('cl-phone-h7');const email=g('cl-email-i8');const city=g('cl-city-j9');
+  const manager=g('cl-manager-k1')||'Hiring Manager';const company=g('cl-company-l2')||'Company';
+  const position=g('cl-position-m3')||'Position';const source=g('cl-source-n4');
+  const why=g('cl-why-o5');const whyCompany=g('cl-whycompany-p6');
+  document.getElementById('cover-preview-s9').innerHTML=`
+    <p style="font-size:10px;color:#334155;margin-bottom:12px">${name}<br/>${[phone,email,city].filter(Boolean).join(' · ')}</p>
+    <p style="font-size:10px;color:#64748b;margin-bottom:12px">May 1, 2026</p>
+    <p style="font-size:10px;color:#334155;margin-bottom:12px">Dear ${manager},</p>
+    <p style="font-size:10px;color:#475569;margin-bottom:8px">I am writing to express my interest in the ${position} position at ${company}. I learned about this opportunity through ${source.toLowerCase()} and I believe my skills and experience make me a strong candidate for this role.</p>
+    ${why?'<p style="font-size:10px;color:#475569;margin-bottom:8px">'+why+'</p>':''}
+    ${whyCompany?'<p style="font-size:10px;color:#475569;margin-bottom:8px">'+whyCompany+'</p>':''}
+    <p style="font-size:10px;color:#475569;margin-bottom:8px">I am available for an interview at your convenience and look forward to the opportunity to discuss how I can contribute to your team. Thank you for your time and consideration.</p>
+    <p style="font-size:10px;color:#334155;margin-top:16px">Sincerely,<br/>${name}</p>`;
+}
+updateCoverPreview();
+['cl-name-g6','cl-phone-h7','cl-email-i8','cl-city-j9','cl-manager-k1','cl-company-l2','cl-position-m3','cl-source-n4','cl-why-o5','cl-whycompany-p6'].forEach(id=>{
+  document.getElementById(id)?.addEventListener('input',updateCoverPreview);
+});
+document.getElementById('print-cover-q7').addEventListener('click',()=>window.print());
+document.getElementById('copy-cover-r8').addEventListener('click',()=>{
+  navigator.clipboard.writeText(document.getElementById('cover-preview-s9').innerText);
+});
+
+// ===== REFERENCE PAGE =====
+let refCount=0;
+const relOptions=['Teacher','Coach','Mentor','Pastor/Faith Leader','Family Friend','Former Employer','Counselor','Community Leader','Other'];
+function addRefEntry(){
+  if(refCount>=4)return;refCount++;
+  const el=document.getElementById('ref-entries-y6');
+  const div=document.createElement('div');div.className='bg-navy-800 rounded-xl border border-navy-700 p-4 space-y-2';
+  div.innerHTML=`<div class="flex justify-between"><span class="text-xs font-bold text-gold-400">Reference #${refCount}</span><button class="del-ref text-red-400 text-xs">Remove</button></div>
+  <div class="grid grid-cols-2 gap-2"><input class="builder-input ref-fname" placeholder="Full Name" /><input class="builder-input ref-title" placeholder="Job Title" /></div>
+  <div class="grid grid-cols-2 gap-2"><input class="builder-input ref-org" placeholder="Organization" /><select class="builder-input ref-rel">${relOptions.map(r=>'<option>'+r+'</option>').join('')}</select></div>
+  <div class="grid grid-cols-2 gap-2"><input class="builder-input ref-phone" placeholder="Phone" /><input class="builder-input ref-email" placeholder="Email" /></div>`;
+  el.appendChild(div);
+  div.querySelector('.del-ref').addEventListener('click',()=>{div.remove();refCount--;updateRefPreview()});
+  div.querySelectorAll('input,select').forEach(inp=>inp.addEventListener('input',updateRefPreview));
+  updateRefPreview();
+}
+document.getElementById('add-ref-btn-z7').addEventListener('click',addRefEntry);
+function updateRefPreview(){
+  const g=id=>document.getElementById(id)?.value||'';
+  const name=g('ref-name-u2')||g('r-name-j1')||'Your Name';
+  const contact=[g('ref-phone-v3')||g('r-phone-k2'),g('ref-email-w4')||g('r-email-l3'),g('ref-city-x5')||g('r-city-m4')].filter(Boolean).join(' · ');
+  let refsHTML='';
+  document.querySelectorAll('#ref-entries-y6 > div').forEach(div=>{
+    const fn=div.querySelector('.ref-fname')?.value;const ti=div.querySelector('.ref-title')?.value;
+    const org=div.querySelector('.ref-org')?.value;const rel=div.querySelector('.ref-rel')?.value;
+    const ph=div.querySelector('.ref-phone')?.value;const em=div.querySelector('.ref-email')?.value;
+    if(fn) refsHTML+=`<div style="margin:8px 0;padding:8px;background:#f8fafc;border-radius:6px"><p style="font-size:11px;font-weight:700;color:#0f172a">${fn}</p><p style="font-size:9px;color:#475569">${[ti,org].filter(Boolean).join(', ')}</p><p style="font-size:9px;color:#64748b">Relationship: ${rel}</p><p style="font-size:9px;color:#64748b">${[ph,em].filter(Boolean).join(' · ')}</p></div>`;
+  });
+  document.getElementById('ref-preview-b9').innerHTML=`<h3>${name}</h3><p class="contact-line">${contact}</p><div class="section-title">Professional References</div>${refsHTML||'<p style="font-style:italic;color:#94a3b8">Add references using the form</p>'}`;
+}
+updateRefPreview();
+document.getElementById('print-ref-a8').addEventListener('click',()=>window.print());
+
+document.querySelectorAll('.builder-tab').forEach(tab=>{
+  tab.addEventListener('click',()=>{
+    document.querySelectorAll('.builder-tab').forEach(t=>{t.classList.remove('tab-btn-active');t.classList.add('text-gray-400','bg-navy-700')});
+    tab.classList.add('tab-btn-active');tab.classList.remove('text-gray-400','bg-navy-700');
+    document.querySelectorAll('.builder-panel').forEach(p=>p.classList.add('hidden'));
+    document.getElementById('panel-'+tab.dataset.tab+'-'+(tab.dataset.tab==='resume'?'i9':tab.dataset.tab==='cover'?'f5':'t1')).classList.remove('hidden');
+  });
+});
+
+// ===== JOBS =====
+const jobCats15=[
+  {cat:'fastfood',icon:'utensils',label:'Fast Food',jobs:[
+    {name:'Fast Food Chains',desc:'McDonald\'s, Burger King, Wendy\'s, Chick-fil-A, Subway, Taco Bell, Dairy Queen, Sonic, Jack in the Box, KFC, Pizza Hut, Domino\'s, Little Caesars, Baskin-Robbins, Jamba Juice, Dunkin\'',how:'Walk in and ask for manager, or apply online via company career pages',hours:'Max 3hrs/school day, 18hrs/week. Up to 8hrs/day when school is out.',pay:'$16.90/hr minimum (CA)',tip:'Apply Tuesday-Thursday between 2-4pm — managers are less busy!'},
+    {name:'Babysitting & Childcare',desc:'Informal/private babysitting — no work permit needed',how:'Word of mouth, Nextdoor, community boards',hours:'Flexible — you set your schedule',pay:'$12-20/hr depending on experience',tip:'Get CPR certified through Red Cross — it boosts your rate!'},
+    {name:'Tutoring (Peer & Community)',desc:'School programs, local libraries, community centers',how:'Ask your school counselor or local library',hours:'Flexible, often after school',pay:'$10-25/hr (often volunteer at 15-16)',tip:'Strong grades in a subject = strong tutoring candidate'},
+  ]},
+  {cat:'recreation',icon:'waves',label:'Recreation',jobs:[
+    {name:'Movie Theaters & Entertainment',desc:'AMC, Regal, bowling alleys, skating rinks, mini golf',how:'Apply online or in-person at the venue',hours:'Evenings and weekends typically',pay:'$16.90/hr+',tip:'Seasonal hiring peaks around summer and holidays'},
+    {name:'Recreation Centers & Camps',desc:'YMCA, Boys & Girls Club, Parks & Rec, summer camps as junior counselor',how:'Organization websites, community job fairs',hours:'Varies — often summer-focused',pay:'$16.90/hr or stipend-based',tip:'Great for leadership skills and college apps!'},
+  ]},
+  {cat:'neighborhood',icon:'home',label:'Neighborhood',jobs:[
+    {name:'Lawn Care & Landscaping',desc:'Mowing, edging, leaf blowing, gardening for neighbors',how:'Flyers, Nextdoor, word of mouth',hours:'You set your own',pay:'$15-30/hr',tip:'Start with family friends and let referrals grow your business'},
+    {name:'Pet Sitting & Dog Walking',desc:'Care for pets while owners are away or busy',how:'Nextdoor, community boards, Rover (18+)',hours:'Flexible',pay:'$15-25/visit',tip:'Get to know the pets before the first real job'},
+  ]},
+  {cat:'academic',icon:'book-open',label:'Academic',jobs:[
+    {name:'Library Aide & Office Assistant',desc:'Help with filing, shelving, data entry at school',how:'Ask your school librarian or front office',hours:'During/after school',pay:'Often volunteer or school credit',tip:'Shows responsibility on your resume!'},
+  ]},
+];
+const jobCats17=[
+  {cat:'fastfood',icon:'utensils',label:'Fast Food+',jobs:[
+    {name:'Fast Food — Expanded Roles',desc:'All chains from 15-16 PLUS shift lead/trainer positions, In-N-Out (16+), Chipotle',how:'Indeed, Snagajob, company apps, in-person',hours:'4hrs/school day, up to 48hrs/week. At 18: no restrictions.',pay:'$16.90/hr general, $20/hr fast food chains (30+ locations nationally)',tip:'Apply for shift lead after 6 months — shows growth on your resume!'},
+    {name:'Sit-Down Restaurants',desc:'Host/Hostess at Applebee\'s, Olive Garden, IHOP, Denny\'s, Chili\'s, local restaurants. Busser, food runner positions.',how:'Apply online or walk in during off-peak hours',hours:'Evenings and weekends',pay:'$16.90/hr + tips for some positions',tip:'Understanding tips vs hourly is key — hosts often don\'t get tipped'},
+  ]},
+  {cat:'retail',icon:'shopping-bag',label:'Retail',jobs:[
+    {name:'Major Retailers',desc:'Target, Walmart, Old Navy, H&M, Nike, Foot Locker, Best Buy, GameStop, Ross, TJ Maxx, Bath & Body Works, Ulta, CVS, Walgreens, Dollar Tree',how:'Online through company career portals',hours:'Flexible part-time, more hours available at 17-18',pay:'$16.90+/hr in CA',tip:'Apply in July-Aug (back-to-school) or Oct-Nov (holiday) for best chances!'},
+  ]},
+  {cat:'office',icon:'building',label:'Office & Pro',jobs:[
+    {name:'Office & Administrative',desc:'Front desk/receptionist, filing clerk, data entry, office assistant at small businesses',how:'Indeed, local business websites, networking',hours:'Typically weekday afternoons',pay:'$16.90-18/hr',tip:'Highlight computer skills and professional communication'},
+    {name:'Internships & Programs',desc:'AmeriCorps (17.5+), Job Corps (16+), YouthBuild (16+), paid company internships',how:'School career center, company websites, Handshake',hours:'Varies by program',pay:'$16.90+/hr or stipend-based',tip:'Start searching 2-3 months before summer'},
+  ]},
+  {cat:'fitness',icon:'dumbbell',label:'Fitness',jobs:[
+    {name:'Gym & Wellness',desc:'Planet Fitness, YMCA, 24 Hour Fitness front desk, pool attendant, recreation aide',how:'Apply at the facility or online',hours:'Flexible shifts',pay:'$16.90/hr+',tip:'Lifeguard cert (15+), CPR cert, and group fitness certs boost pay!'},
+  ]},
+  {cat:'digital',icon:'laptop',label:'Digital & Remote',jobs:[
+    {name:'Freelance & Remote Work',desc:'Graphic design (Fiverr), social media management for local businesses, data entry, online tutoring, content creation',how:'Fiverr, local business outreach, word of mouth',hours:'Completely flexible',pay:'$10-50/hr depending on skill',tip:'Build a portfolio of sample work to show potential clients'},
+  ]},
+];
+let currentJobCat='fastfood';
+function renderJobTabs(){
+  const tabs=document.getElementById('job-tabs-c1');
+  const cats=currentAge==='15'?jobCats15:jobCats17;
+  tabs.innerHTML=cats.map((c,i)=>`<button class="job-tab-btn px-4 py-2 rounded-full text-xs font-bold ${i===0?'bg-money-500 text-navy-900':'bg-navy-700 text-gray-400'}" data-jcat="${c.cat}"><i data-lucide="${c.icon}" class="w-3 h-3 inline mr-1"></i>${c.label}</button>`).join('');
+  currentJobCat=cats[0].cat;
+  tabs.querySelectorAll('.job-tab-btn').forEach(btn=>{
+    btn.addEventListener('click',()=>{
+      tabs.querySelectorAll('.job-tab-btn').forEach(b=>{b.classList.remove('bg-money-500','text-navy-900');b.classList.add('bg-navy-700','text-gray-400')});
+      btn.classList.remove('bg-navy-700','text-gray-400');btn.classList.add('bg-money-500','text-navy-900');
+      currentJobCat=btn.dataset.jcat;renderJobCards();
+    });
+  });
+  lucide.createIcons();renderJobCards();
+}
+function renderJobCards(){
+  const cats=currentAge==='15'?jobCats15:jobCats17;
+  const cat=cats.find(c=>c.cat===currentJobCat);
+  if(!cat)return;
+  const container=document.getElementById('jobs-container-d2');
+  container.innerHTML=cat.jobs.map(j=>`
+  <div class="bill-card rounded-2xl p-5 card-hover">
+    <h3 class="text-base font-bold text-white mb-2">${j.name}</h3>
+    <p class="text-xs text-gray-400 mb-3">${j.desc}</p>
+    <div class="space-y-2 text-sm text-gray-400">
+      <p><strong class="text-gray-300">How to apply:</strong> ${j.how}</p>
+      <p><strong class="text-gray-300">Hours:</strong> ${j.hours}</p>
+      <p><strong class="text-gray-300">Pay:</strong> ${j.pay}</p>
+    </div>
+    <div class="bg-money-500/10 rounded-lg p-2 mt-3 border border-money-500/20">
+      <p class="text-xs text-money-400"><i data-lucide="lightbulb" class="w-3 h-3 inline mr-1"></i><strong>Pro tip:</strong> ${j.tip}</p>
+    </div>
+  </div>`).join('');
+  lucide.createIcons();
+}
+renderJobTabs();
+function renderJobs(){renderJobTabs();}
+
+// ===== INTERVIEW =====
+const interviewData={
+  universal:[
+    {q:'"Tell me about yourself."',a:'"Hi, I\'m [Name], a [grade] student at [School]. I\'m interested in [relevant interest] and bring strong [skill] and [skill] to any team."',d:'easy',pm:'Mention something specific about the company.'},
+    {q:'"Why do you want to work here?"',a:'"I admire [company] because [specific reason]. I want to learn [skill] while earning experience in [industry]."',d:'easy',pm:'Research the company before the interview!'},
+    {q:'"What are your strengths?"',a:'Pick 2-3: "I\'m a fast learner, work well with others, and always on time. For example, [brief story]."',d:'easy',pm:'Always back it up with a specific example.'},
+    {q:'"What\'s your biggest weakness?"',a:'"I sometimes take on too much because I want to do a great job, but I\'m learning to prioritize and ask for help."',d:'medium',pm:'Show self-awareness and growth.'},
+    {q:'"Why should we hire you?"',a:'"I\'m reliable, eager to learn, and I\'ll bring positive energy. I care about doing quality work."',d:'medium',pm:'Connect your skills to their specific needs.'},
+    {q:'"What\'s your availability?"',a:'Be HONEST: "During school, I\'m available [days/times]. On weekends I can work [hours]. I\'m fully available during breaks."',d:'easy',pm:'Never say "anytime" — be specific.'},
+    {q:'"Do you have experience?"',a:'"I haven\'t had a formal job yet, but I\'ve [babysat/volunteered/tutored]. These taught me [skill]."',d:'easy',pm:'Everything counts — frame it professionally.'},
+    {q:'"How do you handle stress?"',a:'"I stay organized with lists and prioritize what\'s most urgent. Taking a deep breath helps me stay focused."',d:'medium',pm:'Give a real example of handling pressure.'},
+    {q:'"Tell me about teamwork."',a:'Use STAR: "In [situation], I needed to [task]. I [action] and we achieved [result]."',d:'medium',pm:'Focus on YOUR specific contribution.'},
+    {q:'"Where do you see yourself in 5 years?"',a:'"I plan to graduate, possibly attend college, and continue building skills in [field]. This job helps me start that journey."',d:'medium',pm:'Show ambition but stay realistic.'},
+    {q:'"Disagreement with a coworker?"',a:'"I\'d talk to them privately and try to understand their perspective. Finding common ground is always my goal."',d:'medium',pm:'Never say you\'d go straight to the manager.'},
+    {q:'"What do you know about us?"',a:'Research! "I know [Company] is known for [specific thing] and values [value]. I align with that because..."',d:'hard',pm:'Check their website, social media, and reviews before the interview.'},
+    {q:'"Can you work weekends?"',a:'"I can work [specific availability]. I want to be upfront so we can find a schedule that works."',d:'easy',pm:'Honesty prevents scheduling conflicts later.'},
+    {q:'"Do you have questions for us?"',a:'ALWAYS say yes! Ask about training, team culture, typical day, growth opportunities.',d:'easy',pm:'Have 3-5 questions prepared. Never say "No."'},
+  ],
+  fastfood:[
+    {q:'"How would you handle a rude customer?"',a:'"I\'d stay calm, listen to their concern, apologize, and try to fix it. If I couldn\'t, I\'d get a manager."',d:'medium',pm:'Stay professional no matter what.'},
+    {q:'"Can you work fast-paced?"',a:'"Yes! I do better when it\'s busy. I like staying active and I\'m good at multitasking."',d:'easy',pm:'Give an example of handling multiple things at once.'},
+    {q:'"What\'s good customer service?"',a:'"Being friendly, accurate, and making sure the customer leaves satisfied. Treating everyone with respect."',d:'easy',pm:'Mention speed AND quality.'},
+    {q:'"Coworker not pulling weight?"',a:'"I\'d talk to them first to see if they need help. If it continued, I\'d mention it to a manager respectfully."',d:'medium',pm:'Show you try to solve problems before escalating.'},
+    {q:'"How do you handle a rush?"',a:'"I focus on accuracy while staying efficient. I communicate with teammates and help where needed."',d:'medium',pm:'Mention prioritizing — what\'s most urgent.'},
+    {q:'"Wrong order scenario?"',a:'"I\'d apologize, fix it immediately, and make sure the customer gets the right order quickly."',d:'easy',pm:'Speed + sincerity = good recovery.'},
+    {q:'"Food safety question?"',a:'"I\'d follow all posted guidelines — handwashing, temp checks, proper storage. Food safety is non-negotiable."',d:'medium',pm:'Mentioning handwashing shows you pay attention.'},
+    {q:'"Cleaning duties okay?"',a:'"Absolutely. I understand keeping a clean workspace is part of the job and important for everyone."',d:'easy',pm:'Show willingness — no task is beneath you.'},
+  ],
+  retail:[
+    {q:'"How would you help a difficult customer?"',a:'"I\'d stay patient, listen to what they need, and do my best to find a solution. If I couldn\'t help, I\'d get someone who can."',d:'medium',pm:'Kill them with kindness.'},
+    {q:'"Shoplifting — what would you do?"',a:'"I would NOT confront them. I\'d discreetly notify my manager or loss prevention immediately."',d:'hard',pm:'Never chase or confront — that\'s policy everywhere.'},
+    {q:'"Can you upsell?"',a:'"I\'d mention related items naturally: \'That shirt looks great — we have matching accessories on sale!\'"',d:'medium',pm:'Be genuine, not pushy.'},
+    {q:'"Multitasking register and floor?"',a:'"I\'d prioritize the customer in front of me, then handle floor tasks during slower moments."',d:'medium',pm:'Customer first, always.'},
+    {q:'"Handling returns?"',a:'"I\'d follow the store\'s return policy exactly, be polite, and process it efficiently."',d:'easy',pm:'Know the store\'s policy before your shift.'},
+  ],
+  childcare:[
+    {q:'"Emergency — what would you do?"',a:'"Make sure the child is safe first. I know CPR. I\'d call 911 if serious and immediately contact parents."',d:'hard',pm:'Mention your CPR/First Aid cert if you have one.'},
+    {q:'"Activities you\'d plan?"',a:'"Age-appropriate: arts/crafts, reading, outdoor play for younger kids. Games, sports, educational activities for older ones."',d:'easy',pm:'Have 5+ activity ideas ready.'},
+    {q:'"Child won\'t stop crying?"',a:'"I\'d try to understand why — hungry, tired, hurt? I\'d comfort them, try distraction, and stay calm."',d:'medium',pm:'Staying calm is the #1 thing parents want to hear.'},
+    {q:'"Picky eater?"',a:'"I\'d offer options the parents approved, make it fun, but never force eating. I\'d let the parents know."',d:'easy',pm:'Always follow parents\' guidelines.'},
+    {q:'"Discipline philosophy?"',a:'"Positive reinforcement first. Redirect behavior. I\'d follow the family\'s rules and communicate with parents."',d:'medium',pm:'Never mention physical discipline.'},
+  ],
+  tutoring:[
+    {q:'"Explain a difficult concept?"',a:'"Break it into smaller pieces, use different approaches — visuals, examples, real-world connections. Patience is key."',d:'medium',pm:'Ask the student what they already know first.'},
+    {q:'"Unmotivated student?"',a:'"Find what they\'re interested in and connect it to the subject. Small wins build confidence and motivation."',d:'hard',pm:'Celebrate progress, not just perfection.'},
+    {q:'"Adapt teaching style?"',a:'"Everyone learns differently. I\'d try visual, verbal, and hands-on approaches until something clicks."',d:'medium',pm:'Mention learning styles: visual, auditory, kinesthetic.'},
+  ],
+  office:[
+    {q:'"Phone etiquette?"',a:'"Answer promptly, state the business name, speak clearly, take accurate messages, and be polite."',d:'easy',pm:'Practice answering a phone professionally before the interview.'},
+    {q:'"Confidential information?"',a:'"I understand the importance of privacy. I\'d never share confidential info and follow all data policies."',d:'medium',pm:'Mention that you\'re trustworthy and discreet.'},
+    {q:'"Technology proficiency?"',a:'"I\'m comfortable with Microsoft Office, Google Suite, email, and I learn new software quickly."',d:'easy',pm:'Be honest about what you know and emphasize quick learning.'},
+  ],
+};
+let currentIntCat='universal';
+function renderInterviewCards(){
+  const container=document.getElementById('interview-cards-f4');
+  container.innerHTML='';
+  interviewData[currentIntCat].forEach(item=>{
+    const card=document.createElement('div');
+    card.className='perspective-1000 cursor-pointer min-h-[200px]';
+    card.innerHTML=`<div class="flip-inner transform-style-3d relative w-full h-full min-h-[200px]">
+      <div class="absolute inset-0 backface-hidden bg-navy-800 border border-royal-500/20 rounded-xl p-4 flex flex-col items-center justify-center text-center">
+        <span class="diff-badge ${item.d==='easy'?'bg-green-500':item.d==='medium'?'bg-yellow-500':'bg-red-500'} mb-2 w-2 h-2"></span>
+        <p class="text-sm font-bold text-white">${item.q}</p>
+        <p class="text-xs text-gray-500 mt-3">Tap to see answer</p>
+      </div>
+      <div class="absolute inset-0 backface-hidden rotate-y-180 bg-gradient-to-br from-money-500/10 to-navy-700 border border-money-500/30 rounded-xl p-4 flex flex-col justify-center">
+        <p class="text-xs text-money-400 font-bold mb-1">Best Answer:</p>
+        <p class="text-xs text-gray-300 mb-2">${item.a}</p>
+        <p class="text-xs text-gold-400"><i data-lucide="zap" class="w-3 h-3 inline"></i> <strong>Power Move:</strong> ${item.pm}</p>
+      </div>
+    </div>`;
+    container.appendChild(card);
+    card.addEventListener('click',()=>card.classList.toggle('flipped'));
+  });
+  lucide.createIcons();
+}
+const intCats=[
+  {key:'universal',label:'Universal'},
+  {key:'fastfood',label:'Fast Food'},
+  {key:'retail',label:'Retail'},
+  {key:'childcare',label:'Childcare'},
+  {key:'tutoring',label:'Tutoring'},
+  {key:'office',label:'Office'},
+];
+const intTabsEl=document.getElementById('interview-tabs-e3');
+intTabsEl.innerHTML=intCats.map((c,i)=>`<button class="int-tab-btn px-4 py-2 rounded-full text-xs font-bold ${i===0?'bg-money-500 text-navy-900':'bg-navy-700 text-gray-400'}" data-icat="${c.key}">${c.label}</button>`).join('');
+intTabsEl.querySelectorAll('.int-tab-btn').forEach(btn=>{
+  btn.addEventListener('click',()=>{
+    intTabsEl.querySelectorAll('.int-tab-btn').forEach(b=>{b.classList.remove('bg-money-500','text-navy-900');b.classList.add('bg-navy-700','text-gray-400')});
+    btn.classList.remove('bg-navy-700','text-gray-400');btn.classList.add('bg-money-500','text-navy-900');
+    currentIntCat=btn.dataset.icat;renderInterviewCards();
+  });
+});
+renderInterviewCards();
+
+// ===== INTERVIEW PREP MODE =====
+let prepTimer=null;
+document.getElementById('prep-start-i7').addEventListener('click',()=>{
+  const cat=document.getElementById('prep-cat-g5').value;
+  const questions=interviewData[cat]||interviewData.universal;
+  const q=questions[Math.floor(Math.random()*questions.length)];
+  document.getElementById('prep-question-j8').innerHTML=`<div class="text-center"><p class="text-base font-bold text-white mb-2">${q.q}</p><p class="text-xs text-gray-500">Think about your answer, then speak it out loud!</p></div>`;
+  const totalSec=parseInt(document.getElementById('prep-timer-h6').value);
+  let remaining=totalSec;
+  const timerDisplay=document.getElementById('prep-timer-display-k9');
+  timerDisplay.classList.remove('hidden');
+  const circle=document.getElementById('timer-circle-l1');
+  const text=document.getElementById('timer-text-m2');
+  const circumference=2*Math.PI*22;
+  circle.style.strokeDasharray=circumference;
+  if(prepTimer) clearInterval(prepTimer);
+  function updateTimer(){
+    text.textContent=remaining;
+    const offset=circumference*(1-remaining/totalSec);
+    circle.style.strokeDashoffset=offset;
+    circle.style.stroke=remaining<=10?'#ef4444':remaining<=20?'#fbbf24':'#22C55E';
+    if(remaining<=0){clearInterval(prepTimer);text.textContent='0';document.getElementById('prep-question-j8').innerHTML+=`<p class="text-xs text-gold-400 mt-2 font-bold">Time's up! How'd you do?</p>`}
+    remaining--;
+  }
+  updateTimer();
+  prepTimer=setInterval(updateTimer,1000);
+});
+
+// ===== CALCULATOR =====
+function calcUpdate(){
+  const rate=parseFloat(document.getElementById('calc-rate-cd56').value)||0;
+  const hours=parseFloat(document.getElementById('calc-hours-ef78').value)||0;
+  const maxH=currentAge==='15'?18:48;
+  const warning=document.getElementById('calc-warning-kl34');
+  if(hours>maxH){warning.classList.add('show');document.getElementById('calc-warning-text-mn56').textContent=`Max ${maxH} hrs/week during school for ages ${currentAge==='15'?'15-16':'17'}.`}
+  else warning.classList.remove('show');
+  const gross=rate*hours,taxes=gross*0.15,net=gross-taxes;
+  document.getElementById('calc-weekly-gross-op78').textContent='$'+gross.toFixed(2);
+  document.getElementById('calc-taxes-qr90').textContent='-$'+taxes.toFixed(2);
+  document.getElementById('calc-weekly-net-st12').textContent='$'+net.toFixed(2);
+  document.getElementById('calc-monthly-uv34').textContent='$'+(net*4).toFixed(2);
+  document.getElementById('calc-yearly-wx56').textContent='$'+(net*52).toFixed(2);
+  const bc=document.getElementById('bills-visual-yz78');bc.innerHTML='';
+  const f=Math.floor(net/50),tw=Math.floor((net%50)/20),t=Math.floor((net%20)/10);
+  for(let i=0;i<Math.min(f,10);i++)bc.innerHTML+='<span class="inline-block px-2 py-1 bg-money-500/30 border border-money-500/50 rounded text-xs font-bold text-money-400">$50</span>';
+  for(let i=0;i<Math.min(tw,10);i++)bc.innerHTML+='<span class="inline-block px-2 py-1 bg-money-500/20 border border-money-500/40 rounded text-xs font-bold text-money-300">$20</span>';
+  for(let i=0;i<Math.min(t,10);i++)bc.innerHTML+='<span class="inline-block px-2 py-1 bg-gold-500/20 border border-gold-500/40 rounded text-xs font-bold text-gold-400">$10</span>';
+}
+document.getElementById('calc-rate-cd56').addEventListener('input',calcUpdate);
+document.getElementById('calc-hours-ef78').addEventListener('input',calcUpdate);
+calcUpdate();
+
+// ===== RESOURCES =====
+const resources=[
+  {cat:'Job Search',name:'Snagajob',url:'snagajob.com',desc:'Find hourly & part-time teen jobs'},
+  {cat:'Job Search',name:'Indeed',url:'indeed.com',desc:'Largest job search engine'},
+  {cat:'Career',name:'CareerOneStop',url:'careeronestop.org',desc:'U.S. DOL career exploration tool'},
+  {cat:'Career',name:'O*NET Interest Profiler',url:'mynextmove.org/explore/ip',desc:'Find careers matching your interests'},
+  {cat:'Career',name:'Khan Academy',url:'khanacademy.org',desc:'Free courses & career exploration'},
+  {cat:'Labor Laws',name:'YouthRules (DOL)',url:'youthrules.dol.gov',desc:'Know your rights as a young worker'},
+  {cat:'Labor Laws',name:'CA Labor Commissioner',url:'dir.ca.gov/dlse',desc:'California-specific labor laws'},
+  {cat:'Resume',name:'Canva',url:'canva.com',desc:'Free resume templates'},
+  {cat:'Resume',name:'My Next Move',url:'mynextmove.org',desc:'Skills assessment tool'},
+  {cat:'Financial',name:'Practical Money Skills',url:'practicalmoneyskills.com',desc:'Financial education resources'},
+  {cat:'Assessment',name:'Princeton Review Quiz',url:'princetonreview.com/quiz/career-quiz',desc:'Discover your ideal career path'},
+  {cat:'Assessment',name:'BigFuture',url:'bigfuture.collegeboard.org',desc:'Career & college planning'},
+];
+const resGrid=document.getElementById('resources-grid-p5');
+resources.forEach(r=>{
+  resGrid.innerHTML+=`<div class="bill-card rounded-xl p-4 card-hover">
+    <span class="text-[10px] text-royal-400 font-bold uppercase">${r.cat}</span>
+    <h4 class="text-sm font-bold text-white mt-1">${r.name}</h4>
+    <p class="text-xs text-gray-400 mt-1">${r.desc}</p>
+    <p class="text-[10px] text-money-400 mt-2">${r.url}</p>
+  </div>`;
+});
+
+// ===== QUIZ =====
+const quizQuestions=[
+  {q:'Do you have a resume ready?',y:'Great — bring copies to every interview!',n:'Use the Resume Builder above to create one now!'},
+  {q:'Do you know your availability schedule?',y:'Perfect — be specific when asked.',n:'Write it down before applying anywhere.'},
+  {q:'Do you have professional references?',y:'Make sure you\'ve asked their permission.',n:'Think of teachers, coaches, or mentors who know you.'},
+  {q:'Have you researched companies you want to work for?',y:'You\'ll stand out in the interview!',n:'Check their website and social media before applying.'},
+  {q:'Do you have interview clothes ready?',y:'Clean and neat is all you need.',n:'A clean solid-color shirt and neat pants work great.'},
+  {q:'Do you have reliable transportation to work?',y:'That\'s one less thing to worry about.',n:'Plan your route — bus, bike, ride, or walk.'},
+  {q:'Do you know your rights as a teen worker?',y:'Knowledge is power!',n:'Check the Know Your Rights section above.'},
+  {q:'Can you name 3 transferable skills you have?',y:'Perfect — use them in your resume and interviews.',n:'Check the Skills section — you have more than you think!'},
+];
+let quizIdx=0,quizScore=0;
+function renderQuiz(){
+  const container=document.getElementById('quiz-container-q6');
+  if(quizIdx>=quizQuestions.length){
+    const pct=Math.round((quizScore/quizQuestions.length)*100);
+    container.innerHTML=`<div class="text-center py-8">
+      <p class="text-4xl font-black ${pct>=75?'text-money-400':pct>=50?'text-gold-400':'text-red-400'} mb-2">${pct}%</p>
+      <p class="text-lg font-bold text-white mb-2">${pct>=75?'You\'re Interview Ready!':pct>=50?'Almost There!':'Keep Building!'}</p>
+      <p class="text-sm text-gray-400 mb-4">${quizScore}/${quizQuestions.length} items ready</p>
+      <button id="quiz-reset-r7" class="px-6 py-2 rounded-xl bg-money-500 text-navy-900 font-bold text-sm">Retake Quiz</button>
+    </div>`;
+    document.getElementById('quiz-reset-r7').addEventListener('click',()=>{quizIdx=0;quizScore=0;renderQuiz()});
+    return;
+  }
+  const q=quizQuestions[quizIdx];
+  container.innerHTML=`<div class="text-center py-4">
+    <p class="text-xs text-gray-500 mb-4">Question ${quizIdx+1} of ${quizQuestions.length}</p>
+    <div class="w-full bg-navy-700 rounded-full h-2 mb-6"><div class="h-full bg-money-500 rounded-full transition-all" style="width:${(quizIdx/quizQuestions.length)*100}%"></div></div>
+    <p class="text-lg font-bold text-white mb-6">${q.q}</p>
+    <div class="flex gap-4 justify-center">
+      <button class="quiz-ans px-8 py-3 rounded-xl bg-money-500/20 border border-money-500/30 text-money-400 font-bold hover:bg-money-500/30 transition" data-ans="y">Yes</button>
+      <button class="quiz-ans px-8 py-3 rounded-xl bg-red-500/20 border border-red-500/30 text-red-400 font-bold hover:bg-red-500/30 transition" data-ans="n">Not Yet</button>
+    </div>
+  </div>`;
+  container.querySelectorAll('.quiz-ans').forEach(btn=>{
+    btn.addEventListener('click',()=>{
+      const ans=btn.dataset.ans;
+      const q2=quizQuestions[quizIdx];
+      if(ans==='y') quizScore++;
+      container.innerHTML=`<div class="text-center py-4">
+        <p class="text-sm ${ans==='y'?'text-money-400':'text-gold-400'} font-bold mb-2">${ans==='y'?q2.y:q2.n}</p>
+        <button class="quiz-next px-6 py-2 rounded-xl bg-navy-700 border border-navy-600 text-gray-300 font-bold text-sm mt-4">Next</button>
+      </div>`;
+      container.querySelector('.quiz-next').addEventListener('click',()=>{quizIdx++;renderQuiz()});
+    });
+  });
+}
+renderQuiz();
+
+// ===== BADGES =====
+const unlockedBadges=new Set();
+function checkBadges(){
+  document.querySelectorAll('[data-section]').forEach(sec=>{
+    const name=sec.dataset.section;
+    if(sec.offsetTop<=window.scrollY+window.innerHeight*0.6 && !unlockedBadges.has(name)){
+      unlockedBadges.add(name);
+      const badge=document.querySelector(`.badge-item[data-badge="${name}"]`);
+      if(badge){badge.classList.remove('badge-locked');badge.classList.add('badge-unlocked')}
+    }
+  });
+}
+window.addEventListener('scroll',checkBadges);
+
+// ===== WHAT TO EXPECT SECTION =====
+const expectScenarios = [
+  {
+    id:'driving-test', emoji:'&#x1F697;', title:'Behind-the-Wheel Driving Test', cat:'driving',
+    vibe:'nerve', vibeText:'Nerve-wracking but you\'ll survive', vibeEmoji:'&#x1F62C;',
+    whatItIs:'A 15-20 minute driving test with a DMV examiner in your passenger seat. They grade you on a checklist — not perfection, just safety.',
+    steps:[
+      'Arrive 15 min early with your permit, car registration, insurance proof, and a licensed driver (25+) who brought you',
+      'The examiner checks your car (lights, signals, horn, mirrors, brakes)',
+      'You\'ll do: Right and left turns, lane changes, stop signs, traffic signals, speed control, parking (parallel or backing), pulling over to curb, checking mirrors',
+      'It takes about 15-20 minutes in your neighborhood area — NOT the highway',
+      'The examiner marks points for errors on a clipboard. You can make some mistakes and still pass.',
+      'You either pass on the spot and get a temp license, or you schedule a retake (you get 3 tries)'
+    ],
+    tips:['Practice the EXACT route near your DMV (search your DMV location driving test route on YouTube)','Always exaggerate your mirror checks — turn your HEAD so they see it','Come to a COMPLETE stop (count to 3)','Use your turn signal for EVERYTHING','Go the speed limit, not faster','Don\'t panic if you make a mistake — keep going'],
+    fails:['Rolling through stop signs','Forgetting to check mirrors','Going too fast or too slow','Hitting the curb while parking','Not signaling','Panicking and freezing up'],
+    closer:'Most people pass on their first or second try. Even if you don\'t pass, you can retake it. Every adult driver you know went through this same thing.'
+  },
+  {
+    id:'time-management', emoji:'&#x23F0;', title:'Managing Your Time (School + Work + Life)', cat:'work',
+    vibe:'intense', vibeText:'Intense but game-changing once you figure it out', vibeEmoji:'&#x1F525;',
+    whatItIs:'Balancing school, work, social life, sleep, and yourself. It\'s the #1 skill that separates people who thrive from people who struggle.',
+    steps:[
+      'The 168 Method: You have 168 hours every week. Sleep takes ~56 (8/night). School takes ~35. That leaves 77 hours. Even with a 15-hour work week, you have 62 hours left.',
+      'Block your time: Use your phone calendar or Google Calendar. Color code: School=Blue, Work=Green, Social=Yellow, Rest=Red',
+      'Sunday Planning: Spend 15 minutes every Sunday planning the week ahead',
+      'The 2-Minute Rule: If something takes less than 2 minutes, do it NOW',
+      'Batch similar tasks: Do all homework in one block, not scattered',
+      'Learn to say NO: You can\'t do everything. Protect your energy.',
+      'Sleep is NOT optional: 8 hours minimum. Your grades AND your job performance depend on it.'
+    ],
+    tips:['Use phone calendar alerts for everything','Try Google Keep, Notion (free for students), or Apple Reminders','Set screen time limits on social media apps','Build in buffer time between activities','Track your time for 1 week to see where it actually goes'],
+    fails:['Overcommitting to shifts','Procrastinating homework','Doom scrolling instead of sleeping','Not building in ANY free time','Saying yes to everything'],
+    closer:'Time management is a superpower. The teens who figure this out early are the ones who build empires later. Start small — just plan tomorrow tonight.'
+  },
+  {
+    id:'first-day-job', emoji:'&#x1F4BC;', title:'First Day of Your Job', cat:'work',
+    vibe:'nerve', vibeText:'Nerve-wracking then Chill after the first hour', vibeEmoji:'&#x1F62C; &#x2192; &#x1F60E;',
+    whatItIs:'Mostly orientation, paperwork, and following someone around learning. Nobody expects you to know everything Day 1.',
+    steps:[
+      'Arrive 10-15 minutes early. Bring your ID, Social Security card, and a pen.',
+      'You\'ll fill out paperwork: W-4 (tax form), I-9 (work authorization), direct deposit form, emergency contact, company policies/handbook',
+      'You\'ll get a tour of the workplace',
+      'You\'ll meet your manager, coworkers, maybe shadow someone for the shift',
+      'You\'ll learn where things are: break room, bathroom, clock-in system, supplies',
+      'You\'ll probably feel lost and overwhelmed — THAT IS NORMAL',
+      'You might do some basic tasks to start getting comfortable',
+      'Your first paycheck comes 1-2 weeks later (depending on pay cycle)'
+    ],
+    tips:['Bring a small notebook and PEN (write things down — it impresses managers)','Ask questions — nobody judges you for asking on Day 1','Learn people\'s names','Be friendly to EVERYONE','Don\'t touch your phone','If you don\'t know something, say "I want to make sure I do this right — can you show me?"'],
+    fails:['Being late (instant bad impression)','Not bringing required documents','Being on your phone','Being too shy to ask questions','Comparing yourself to experienced coworkers'],
+    closer:'Everyone\'s first day is awkward. By week two, you\'ll feel like you\'ve been there forever. Just show up, be eager, and be kind.'
+  },
+  {
+    id:'workforce-program', emoji:'&#x1F393;', title:'First Day of a Workforce Program', cat:'work',
+    vibe:'empower', vibeText:'Empowering', vibeEmoji:'&#x1F4AA;',
+    whatItIs:'An orientation day where you meet the staff, other participants, and learn what the program offers. Think of it like a team kickoff.',
+    steps:[
+      'Icebreakers and introductions (yes, they\'re awkward — lean into it)',
+      'Program overview: schedule, expectations, what you\'ll learn',
+      'Goal-setting: What do YOU want to get out of this?',
+      'Paperwork: enrollment forms, emergency contacts, media release',
+      'Tour of the facility',
+      'Team building activity',
+      'You\'ll get your schedule and materials',
+      'You might start your first workshop (usually resume or professional development)'
+    ],
+    tips:['Come with an open mind — you might meet your future best friend or mentor here','Participate — the more you put in, the more you get out','Dress neat and comfortable','Bring a folder and pen','Set your phone to silent','Be yourself — everyone is just as nervous'],
+    fails:['Being too cool to participate','Staying on your phone','Not taking it seriously','Showing up late','Not bringing required documents'],
+    closer:'Workforce programs are a cheat code. You get paid to learn life skills, build your resume, and meet people who genuinely want to see you win. Take advantage of every minute.'
+  },
+  {
+    id:'first-semester', emoji:'&#x1F3EB;', title:'First Semester of College', cat:'adulting',
+    vibe:'intense', vibeText:'Intense + Empowering', vibeEmoji:'&#x1F525; + &#x1F4AA;',
+    whatItIs:'A major level-up. You have way more freedom but also way more responsibility. Nobody is going to chase you down about homework.',
+    steps:[
+      'YOU choose your schedule (morning person? afternoon? evening classes exist!)',
+      'Professors don\'t remind you about assignments — check the syllabus',
+      'Attendance might not be "required" but MISSING CLASS = falling behind fast',
+      'You might have huge lecture halls (100+ students) or small classes',
+      'Office hours exist — USE THEM. Professors respect students who show up',
+      'Financial aid, FAFSA, book costs — budget for this NOW',
+      'Roommate life is an adjustment (if dorming)',
+      'Campus resources are FREE: tutoring, counseling, career center, gym, food pantry'
+    ],
+    tips:['The Syllabus is Your Bible: It has every due date, every reading, every test. Put ALL of it in your phone calendar on Day 1.','Apply for EVERY scholarship (even small ones add up)','Buy used textbooks or rent them','Use student discounts for everything','Get a campus job (work-study)','Meal prep instead of eating out'],
+    fails:['Not going to class','Not reading the syllabus','Overspending in the first month','Isolating instead of joining clubs','Waiting until finals to study','Not asking for help'],
+    closer:'College is where you level up from teenager to adult. It\'s challenging, exciting, and transformative. You\'ve already proven you can handle hard things — this is just the next chapter.'
+  },
+  {
+    id:'first-car', emoji:'&#x1F699;', title:'Buying Your First Car', cat:'money',
+    vibe:'intense', vibeText:'Intense (big money, big decisions)', vibeEmoji:'&#x1F525;',
+    whatItIs:'One of the biggest purchases you\'ll make as a young adult. The key is preparation and not letting emotions drive your decision.',
+    steps:[
+      'Set your budget (include insurance, gas, registration, maintenance)',
+      'Research online: KBB.com (Kelley Blue Book) for fair prices, CarGurus, Facebook Marketplace',
+      'Test drive — check brakes, AC, lights, weird sounds, tire condition',
+      'Get a Carfax or AutoCheck report (accident history, title status)',
+      'Pre-purchase inspection by YOUR mechanic (not theirs) — costs $100-150',
+      'Negotiate the price — ALWAYS negotiate. Start 10-15% below asking.',
+      'At the dealer: You\'ll sign a purchase agreement, get a bill of sale, title transfer',
+      'At the DMV: Register the car, get plates, pay registration fees',
+      'Insurance: REQUIRED before driving off. Get quotes from Geico, Progressive, State Farm — compare!',
+      'Budget $100-200/month for gas + insurance + maintenance'
+    ],
+    tips:['Buy a reliable USED car ($5K-12K range) — best brands: Toyota, Honda, Mazda','ALWAYS get a pre-purchase inspection','Dealer vs Private: Dealers have more protections but higher prices','Learn financing terms: APR, Down Payment, Loan Term, Total Cost','A parent might need to co-sign your loan','Never buy the first car you see — shop around'],
+    fails:['Buying the first car you see','Not getting insurance quotes BEFORE buying','Not budgeting for gas and maintenance','Buying more car than you can afford','Signing without reading','Falling for dealer pressure','Not checking Carfax'],
+    closer:'Your first car is freedom. Take your time, do the research, and don\'t let anyone pressure you. A reliable $6K car beats a flashy $20K car payment every single time.'
+  },
+  {
+    id:'contracts', emoji:'&#x1F4DD;', title:'Signing Contracts & Legal Documents', cat:'adulting',
+    vibe:'nerve', vibeText:'Nerve-wracking but essential life skill', vibeEmoji:'&#x1F62C;',
+    whatItIs:'Understanding what you\'re agreeing to before you put your name on it. This applies to jobs, cars, apartments, phone plans, and more.',
+    steps:[
+      'READ EVERYTHING before you sign. Yes, ALL of it.',
+      'If you don\'t understand something, ASK. Bring a parent, guardian, or trusted adult.',
+      'Never sign under pressure. "I need to take this home and review it" is ALWAYS acceptable.',
+      'If they won\'t let you take it home, that\'s a RED FLAG.',
+      'Keep a copy of EVERYTHING you sign.',
+      'Under 18? Most contracts aren\'t fully enforceable for minors — but there are exceptions.',
+      'Look for: cancellation policy, penalties, automatic renewals, hidden fees, arbitration clauses',
+      'Digital signature = same as ink signature. Don\'t click "I agree" without reading.'
+    ],
+    tips:['Terms to Know: Liable (legally responsible), Breach (breaking the agreement), Clause (a specific section), Termination (ending the contract), Renewal (auto-continues), Penalty (fee for breaking terms)','Always ask about the cancellation policy FIRST','Take photos of every page you sign','Set calendar reminders for contract end dates'],
+    fails:['Signing without reading','Not keeping copies','Not understanding cancellation terms','Signing up for autopay without understanding charges','Agreeing to arbitration (gives up your right to sue)'],
+    closer:'Reading contracts is a flex. It means you\'re smart enough to protect yourself. Every adult who got burned by fine print wishes they had this skill at your age.'
+  },
+  {
+    id:'first-paycheck', emoji:'&#x1F4B0;', title:'Your First Paycheck (Why Is It So Small?!)', cat:'money',
+    vibe:'nerve', vibeText:'Confusing then Clear once you understand deductions', vibeEmoji:'&#x1F62C; &#x2192; &#x1F60E;',
+    whatItIs:'That moment when you realize gross pay and net pay are VERY different numbers. Welcome to taxes.',
+    steps:[
+      'You worked 20 hours at $16.90/hr = $338 GROSS pay',
+      'But your check says... ~$268?! WHERE DID THE MONEY GO?',
+      'Federal Income Tax: ~10% ($33.80)',
+      'State Income Tax (CA): ~2-4% ($10.14)',
+      'Social Security (FICA): 6.2% ($20.96)',
+      'Medicare: 1.45% ($4.90)',
+      'Total deductions: ~$69.80',
+      'NET pay (what you actually get): ~$268.20',
+      'THIS IS NORMAL. Everyone pays these taxes. You might get some back at tax time!'
+    ],
+    tips:['Set up direct deposit — it\'s faster and you won\'t lose a check','Ask your employer about the pay schedule (biweekly or semi-monthly)','File your taxes every year in January-April — you might get a refund!','Save your W-2 from every employer','Understand your pay stub — every line item matters'],
+    fails:['Not setting up direct deposit','Spending your entire paycheck immediately','Not filing taxes (you might miss a refund!)','Not understanding the difference between gross and net','Losing your W-2'],
+    closer:'That first paycheck hits different — even with taxes. You EARNED that money. Now learn to manage it and watch it grow.'
+  },
+  {
+    id:'own-place', emoji:'&#x1F3E0;', title:'Getting Your Own Place (18+)', cat:'adulting',
+    vibe:'intense', vibeText:'Intense but exciting', vibeEmoji:'&#x1F525;',
+    whatItIs:'Moving out is a major milestone. It takes planning, saving, and knowing what you\'re getting into BEFORE you sign a lease.',
+    steps:[
+      'The 30% Rule: Rent should be MAX 30% of your income. Making $2,500/month? Max rent is $750.',
+      'Upfront costs: First month, last month, security deposit = need 2-3 months rent SAVED before you move',
+      'Utilities not always included: Electricity ($50-150), Internet ($40-80), Water ($30-60), Renter\'s Insurance ($15-30)',
+      'Credit check required for most apartments — start building credit now',
+      'Roommates make it affordable — but choose WISELY. Get everything in writing.',
+      'Application fees are non-refundable ($25-75 each)',
+      'Read the ENTIRE lease before signing',
+      'Document EVERYTHING when you move in (take photos/videos of every room — protects your deposit)'
+    ],
+    tips:['You\'ll need: Pay stubs, ID, SSN, references, bank statements, application fee','Visit the apartment at DIFFERENT times of day','Check for cell service, water pressure, outlets, storage','Ask current tenants about the landlord','Budget for furniture and household essentials','Know your rights as a renter in California'],
+    fails:['Not saving enough for upfront costs','Skipping the lease reading','Not documenting move-in condition','Choosing roommates based on friendship alone without ground rules','Underestimating utility costs'],
+    closer:'Having your own place is the ultimate independence. Start saving now, do the math, and when you\'re ready — you\'ll know.'
+  },
+  {
+    id:'insurance', emoji:'&#x1F4B3;', title:'Understanding Insurance', cat:'adulting',
+    vibe:'chill', vibeText:'Boring but protects your entire future', vibeEmoji:'&#x1F60E;',
+    whatItIs:'Insurance is paying a small amount regularly so you don\'t get destroyed by a huge unexpected expense. It\'s not optional — it\'s essential.',
+    steps:[
+      'Health Insurance: Usually on parent\'s plan until 26. If not, look into Medicaid or marketplace plans. One ER visit can cost $5,000+',
+      'Car Insurance: REQUIRED to drive legally. Types: Liability (minimum required), Collision (covers your car), Comprehensive (covers theft, weather)',
+      'Renter\'s Insurance: Covers your stuff if stolen or damaged. Only $15-30/month. WORTH IT.',
+      'Phone Insurance: Optional. Consider if you have an expensive phone.',
+      'Key Terms: Premium (monthly payment), Deductible (what you pay before insurance kicks in), Copay (flat fee per visit), Coverage (what\'s protected), Claim (asking insurance to pay)'
+    ],
+    tips:['Get quotes from 3+ companies for car insurance','Ask about good student discounts — many insurers offer them','Bundle policies (car + renter\'s) for savings','Don\'t skip insurance to save money — one incident can cost years of savings','Review your coverage annually'],
+    fails:['Driving without insurance (it\'s illegal and financially devastating)','Not comparing quotes','Not understanding your deductible','Skipping renter\'s insurance','Not asking about available discounts'],
+    closer:'Insurance is one of those "boring adult things" that saves your entire financial future. Set it and forget it — until you need it.'
+  },
+  {
+    id:'money-management', emoji:'&#x1F4B5;', title:'Money Management & Saving Strategies', cat:'money',
+    vibe:'empower', vibeText:'Empowering — this is how you build wealth', vibeEmoji:'&#x1F4AA;',
+    whatItIs:'Learning to manage money now sets you up for LIFE. Most adults wish they learned this at your age.',
+    steps:[
+      'The 50/30/20 Rule: 50% Needs (transportation, phone, food), 30% Wants (shopping, entertainment), 20% Savings (emergency fund, goals)',
+      'Pay yourself FIRST: When you get paid, move savings IMMEDIATELY before you spend',
+      'The 24-Hour Rule: Want something? Wait 24 hours. If you still want it, buy it.',
+      'No-Spend Days: Pick 2-3 days a week where you spend $0',
+      'Audit subscriptions monthly — cancel what you don\'t use',
+      'Open a student checking account (usually no fees) + savings account',
+      'Build credit early: Secured credit card (18+) or authorized user on parent\'s card',
+      'Emergency Fund: Save $500-1,000 as fast as you can — covers unexpected car repairs, phone replacement, or gap between jobs'
+    ],
+    tips:['Round-up savings: Apps like Acorns invest your spare change','Set up automatic transfers to savings on payday','Use student discounts for EVERYTHING','Track every dollar for one month — you\'ll be shocked where money goes','If you earn over $13,850/year (2025), you need to file taxes. Even if less, FILE ANYWAY for potential refunds!'],
+    fails:['Not saving anything','Impulse buying','Ignoring subscriptions bleeding money','Not having an emergency fund','Getting a credit card and carrying a balance','Not filing taxes'],
+    closer:'Financial literacy is the ultimate cheat code. Start small — even saving $20 per paycheck adds up. Your future self will thank you.'
+  },
+  {
+    id:'drivers-license', emoji:'&#x1F4F1;', title:'Driver\'s Ed & Getting Your License (Step by Step)', cat:'driving',
+    vibe:'empower', vibeText:'Empowering milestone', vibeEmoji:'&#x1F4AA;',
+    whatItIs:'The full roadmap from learner\'s permit to your license in California. It\'s a process, but every step is doable.',
+    steps:[
+      'Age 15\u00BD: Get your learner\'s permit — Study the CA DMV handbook (free online and as an app), pass the written test (46 questions, need 38 correct)',
+      'Bring: Birth certificate or passport, Social Security card, proof of CA residency, parent/guardian signature. Fee: ~$41 (good for 3 attempts)',
+      'Complete Driver\'s Ed: 30 hours classroom instruction (can be online — Aceable, DriversEd.com)',
+      'Complete Driver\'s Training: 6 hours behind-the-wheel with a licensed instructor',
+      'Practice: 50 hours of supervised driving with a licensed adult (25+), including 10 hours at night. LOG YOUR HOURS.',
+      'Age 16+: Take the behind-the-wheel driving test at DMV',
+      'Pass? You get your provisional license!',
+      'Provisional License Restrictions (first 12 months): No driving between 11pm-5am, no passengers under 20 (unless with a licensed adult 25+)',
+      'Age 17+: Restrictions lifted if no incidents. Age 18: Full unrestricted license.'
+    ],
+    tips:['Use the DMV app to study for the written test','Schedule appointments online (walk-ins have LONG waits)','Practice parallel parking A LOT','Drive in rain at least once before your test','Know where all your car controls are without looking','Cost Breakdown: Permit ($41) + Driver\'s Ed ($30-100) + Behind-the-Wheel ($300-500) + License test ($41) = Total ~$400-680'],
+    fails:['Not studying enough for the written test','Not logging practice hours','Skipping night driving practice','Waiting too long to schedule the driving test','Not practicing in the area near your DMV'],
+    closer:'Getting your license is a rite of passage. Follow the steps, put in the practice hours, and you\'ll be cruising in no time. Every driver on the road started right where you are.'
+  }
+];
+
+function renderExpectCards(filter){
+  const container = document.getElementById('expect-cards-container');
+  container.innerHTML = '';
+  const filtered = filter === 'all' ? expectScenarios : expectScenarios.filter(s => s.cat === filter);
+  filtered.forEach((sc, idx) => {
+    const vibeClass = sc.vibe === 'chill' ? 'vibe-chill' : sc.vibe === 'nerve' ? 'vibe-nerve' : sc.vibe === 'intense' ? 'vibe-intense' : 'vibe-empower';
+    const card = document.createElement('div');
+    card.className = 'expect-card';
+    card.dataset.eid = sc.id;
+    card.innerHTML = `
+      <div class="expect-card-header" data-eid="${sc.id}">
+        <span class="text-2xl flex-shrink-0">${sc.emoji}</span>
+        <div class="flex-1 min-w-0">
+          <h3 class="text-sm md:text-base font-bold text-white leading-tight">${sc.title}</h3>
+          <span class="${vibeClass} vibe-badge mt-1">${sc.vibeEmoji} ${sc.vibeText}</span>
+        </div>
+        <i data-lucide="chevron-down" class="w-5 h-5 text-gray-500 expect-chevron flex-shrink-0"></i>
+      </div>
+      <div class="expect-card-body" id="expect-body-${sc.id}">
+        <div class="expect-card-body-inner">
+          <div class="mb-4 bg-navy-700/50 rounded-xl p-4 border border-royal-500/20">
+            <h4 class="text-xs font-bold text-royal-300 uppercase tracking-wider mb-1">What It Actually Is</h4>
+            <p class="text-sm text-gray-300">${sc.whatItIs}</p>
+          </div>
+          <div class="mb-4">
+            <h4 class="text-xs font-bold text-gold-400 uppercase tracking-wider mb-3 flex items-center gap-1"><i data-lucide="list-ordered" class="w-3.5 h-3.5"></i> What's Gonna Happen</h4>
+            <div class="space-y-2">
+              ${sc.steps.map((step, i) => `<div class="flex gap-3 items-start"><span class="step-num bg-gold-500/20 text-gold-400">${i + 1}</span><p class="text-sm text-gray-300 flex-1">${step}</p></div>`).join('')}
+            </div>
+          </div>
+          <div class="grid sm:grid-cols-2 gap-4 mb-4">
+            <div class="bg-money-500/10 border border-money-500/20 rounded-xl p-4">
+              <h4 class="text-xs font-bold text-money-400 uppercase tracking-wider mb-2 flex items-center gap-1"><i data-lucide="trophy" class="w-3.5 h-3.5"></i> Pro Tips to Win</h4>
+              <ul class="space-y-1.5">${sc.tips.map(t => `<li class="flex items-start gap-2 text-xs text-gray-300"><i data-lucide="check" class="w-3 h-3 text-money-400 mt-0.5 flex-shrink-0"></i>${t}</li>`).join('')}</ul>
+            </div>
+            <div class="bg-red-500/10 border border-red-500/20 rounded-xl p-4">
+              <h4 class="text-xs font-bold text-red-400 uppercase tracking-wider mb-2 flex items-center gap-1"><i data-lucide="alert-triangle" class="w-3.5 h-3.5"></i> Common L's (Mistakes)</h4>
+              <ul class="space-y-1.5">${sc.fails.map(f => `<li class="flex items-start gap-2 text-xs text-gray-300"><i data-lucide="x" class="w-3 h-3 text-red-400 mt-0.5 flex-shrink-0"></i>${f}</li>`).join('')}</ul>
+            </div>
+          </div>
+          <div class="bg-gradient-to-r from-gold-500/10 to-money-500/10 border border-gold-500/20 rounded-xl p-4">
+            <h4 class="text-xs font-bold text-gold-400 uppercase tracking-wider mb-1 flex items-center gap-1"><i data-lucide="heart" class="w-3.5 h-3.5"></i> You Got This</h4>
+            <p class="text-sm text-gray-300">${sc.closer}</p>
+          </div>
+        </div>
+      </div>`;
+    container.appendChild(card);
+  });
+  // Attach click events
+  container.querySelectorAll('.expect-card-header').forEach(header => {
+    header.addEventListener('click', () => {
+      const card = header.closest('.expect-card');
+      const body = card.querySelector('.expect-card-body');
+      const isOpen = body.classList.contains('open');
+      body.classList.toggle('open', !isOpen);
+      card.classList.toggle('expanded', !isOpen);
+    });
+  });
+  lucide.createIcons();
+}
+
+renderExpectCards('all');
+
+// Expect filter tabs
+document.querySelectorAll('.expect-filter-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.expect-filter-btn').forEach(b => {
+      b.classList.remove('bg-money-500','text-navy-900');
+      b.classList.add('bg-navy-700','text-gray-400');
+    });
+    btn.classList.remove('bg-navy-700','text-gray-400');
+    btn.classList.add('bg-money-500','text-navy-900');
+    renderExpectCards(btn.dataset.ecat);
+  });
+});
+
+// ===== STRATEGY TIPS MODAL =====
+const strategyTips = {
+  'blueprint-strategy': {
+    title: 'Blueprint Strategy Tips',
+    body: `<div class="space-y-3">
+      <div class="bg-navy-700 rounded-lg p-3"><p class="text-money-400 font-bold text-xs mb-1">Tip #1: Start a Folder</p><p class="text-xs text-gray-400">Create a physical folder OR Google Drive folder called "Work Ready" and collect every document you need.</p></div>
+      <div class="bg-navy-700 rounded-lg p-3"><p class="text-money-400 font-bold text-xs mb-1">Tip #2: Work Permit Hack</p><p class="text-xs text-gray-400">Get your work permit BEFORE you have a job offer — some schools allow it. Ask your counselor.</p></div>
+      <div class="bg-navy-700 rounded-lg p-3"><p class="text-money-400 font-bold text-xs mb-1">Tip #3: Student Bank Account</p><p class="text-xs text-gray-400">Most banks offer free checking for students under 18. Set it up with a parent/guardian now so you\'re ready for direct deposit.</p></div>
+      <div class="bg-navy-700 rounded-lg p-3"><p class="text-gold-400 font-bold text-xs mb-1">Next Step</p><p class="text-xs text-gray-400">Go through the Blueprint checklist above and check off everything you already have. Focus on getting the missing items this week.</p></div>
+    </div>`
+  },
+  'portfolio-strategy': {
+    title: 'Portfolio Strategy Tips',
+    body: `<div class="space-y-3">
+      <div class="bg-navy-700 rounded-lg p-3"><p class="text-money-400 font-bold text-xs mb-1">Digital Portfolio</p><p class="text-xs text-gray-400">Use Google Drive to create a shareable portfolio folder. Organize by section. You can share the link with employers!</p></div>
+      <div class="bg-navy-700 rounded-lg p-3"><p class="text-money-400 font-bold text-xs mb-1">Update Every Semester</p><p class="text-xs text-gray-400">Set a calendar reminder to update your portfolio at the end of each semester with new achievements and samples.</p></div>
+      <div class="bg-navy-700 rounded-lg p-3"><p class="text-gold-400 font-bold text-xs mb-1">Stand Out Move</p><p class="text-xs text-gray-400">Add a "Personal Statement" that tells YOUR story — what motivates you, what you\'ve overcome, and where you\'re headed.</p></div>
+    </div>`
+  },
+  'skills-strategy': {
+    title: 'Skills Strategy Tips',
+    body: `<div class="space-y-3">
+      <div class="bg-navy-700 rounded-lg p-3"><p class="text-money-400 font-bold text-xs mb-1">Translate Everything</p><p class="text-xs text-gray-400">Every activity in your life uses transferable skills. Babysitting = childcare + responsibility. Gaming = strategy + teamwork. Reframe it professionally!</p></div>
+      <div class="bg-navy-700 rounded-lg p-3"><p class="text-money-400 font-bold text-xs mb-1">Use the Language</p><p class="text-xs text-gray-400">Employers want to hear action verbs and professional framing. "I managed a group chat" becomes "Coordinated group communication for 15+ members."</p></div>
+      <div class="bg-navy-700 rounded-lg p-3"><p class="text-gold-400 font-bold text-xs mb-1">Quick Win</p><p class="text-xs text-gray-400">Pick 5 skills cards, flip them all, and write down the resume language on a notepad. Use those exact phrases in your resume builder!</p></div>
+    </div>`
+  },
+  'jobs-strategy': {
+    title: 'Job Search Strategy Tips',
+    body: `<div class="space-y-3">
+      <div class="bg-navy-700 rounded-lg p-3"><p class="text-money-400 font-bold text-xs mb-1">The 3-Touch Method</p><p class="text-xs text-gray-400">Apply online, then visit in person, then follow up in 3-5 days. Three touchpoints shows you\'re serious.</p></div>
+      <div class="bg-navy-700 rounded-lg p-3"><p class="text-money-400 font-bold text-xs mb-1">Seasonal Timing</p><p class="text-xs text-gray-400">Best times to apply: March-April (summer hiring), July-August (back-to-school), October-November (holiday rush).</p></div>
+      <div class="bg-navy-700 rounded-lg p-3"><p class="text-money-400 font-bold text-xs mb-1">Track Everything</p><p class="text-xs text-gray-400">Create a spreadsheet: Company, Date Applied, Method, Follow-Up Date, Status. This keeps you organized and professional.</p></div>
+      <div class="bg-navy-700 rounded-lg p-3"><p class="text-gold-400 font-bold text-xs mb-1">Pro Move</p><p class="text-xs text-gray-400">When you walk in to apply, dress nicely and ask: "Is the hiring manager available? I\'d love to introduce myself." First impressions matter!</p></div>
+    </div>`
+  },
+  'expect-strategy': {
+    title: 'Life Milestone Strategy Tips',
+    body: `<div class="space-y-3">
+      <div class="bg-navy-700 rounded-lg p-3"><p class="text-money-400 font-bold text-xs mb-1">The Preparation Principle</p><p class="text-xs text-gray-400">Every milestone above becomes 10x easier when you prepare. Read the full guide for any milestone you\'re approaching in the next 6 months.</p></div>
+      <div class="bg-navy-700 rounded-lg p-3"><p class="text-money-400 font-bold text-xs mb-1">Ask Someone Who\'s Done It</p><p class="text-xs text-gray-400">For every milestone, find someone who\'s already been through it and ask them: "What do you wish you knew?" Their answer is gold.</p></div>
+      <div class="bg-navy-700 rounded-lg p-3"><p class="text-money-400 font-bold text-xs mb-1">Document Your Wins</p><p class="text-xs text-gray-400">Every time you complete a milestone — first paycheck, driver\'s license, first job — write it down. You\'re building a life resume.</p></div>
+      <div class="bg-navy-700 rounded-lg p-3"><p class="text-gold-400 font-bold text-xs mb-1">The Growth Mindset</p><p class="text-xs text-gray-400">Every "first" feels scary. But you\'ve already survived every first you\'ve ever faced — first day of school, first friend, first challenge. You\'ll survive these too.</p></div>
+    </div>`
+  }
+};
+
+// Modal functionality
+const modalOverlay = document.getElementById('tip-modal-overlay');
+document.getElementById('tip-modal-close').addEventListener('click', () => {
+  modalOverlay.classList.remove('active');
+});
+modalOverlay.addEventListener('click', (e) => {
+  if (e.target === modalOverlay) modalOverlay.classList.remove('active');
+});
+
+document.querySelectorAll('.strategy-tip-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const tipKey = btn.dataset.tip;
+    const tipData = strategyTips[tipKey];
+    if (!tipData) return;
+    document.getElementById('tip-modal-title').textContent = tipData.title;
+    document.getElementById('tip-modal-body').innerHTML = tipData.body;
+    modalOverlay.classList.add('active');
+    lucide.createIcons();
+  });
+});
+
+// ===== INIT =====
+setupAccordions();
+lucide.createIcons();
+checkBadges();
+</script>
+</body>
+</html>
